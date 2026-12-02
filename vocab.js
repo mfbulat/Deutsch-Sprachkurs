@@ -214,5 +214,32 @@ window.VOCAB = [
  ['die Kreuzung','die Kreuzungen','перекрёсток','crossroads'],['der Zebrastreifen','die Zebrastreifen','пешеходный переход','zebra crossing'],['der Fußgänger','die Fußgänger','пешеход','pedestrian'],
  ['die Ecke','die Ecken','угол','corner'],['der Platz','die Plätze','площадь; место','square; seat'],['die Autobahn','die Autobahnen','автомагистраль, автобан','motorway'],['das Hotel','die Hotels','гостиница','hotel'],
  ['der Kinderwagen','die Kinderwagen','детская коляска','pram'],['die Rolltreppe','die Rolltreppen','эскалатор','escalator'],['der Führerschein','die Führerscheine','водительские права','driving licence']
+]},
+{id:'v16', t:'Transport (lesson 10)', w:[
+ ['das Verkehrsmittel','die Verkehrsmittel','транспортное средство','means of transport'],['der Bus','die Busse','автобус','bus'],['der Zug','die Züge','поезд','train'],
+ ['die U-Bahn','die U-Bahnen','метро','underground'],['die S-Bahn','die S-Bahnen','городская электричка','suburban train'],['die Straßenbahn','die Straßenbahnen','трамвай','tram'],
+ ['das Taxi','die Taxis','такси','taxi'],['das Flugzeug','die Flugzeuge','самолёт','plane'],['der Flug','die Flüge','рейс, полёт','flight'],['der Abendflug','die Abendflüge','вечерний рейс','evening flight'],
+ ['der Flughafen','die Flughäfen','аэропорт','airport'],['der Bahnhof','die Bahnhöfe','вокзал','station'],['der Hauptbahnhof','die Hauptbahnhöfe','главный вокзал','main station'],
+ ['die Station','die Stationen','станция, остановка','station, stop'],['die Haltestelle','die Haltestellen','остановка','stop'],['die Verspätung','die Verspätungen','опоздание, задержка','delay'],
+ ['die Reise','die Reisen','путешествие, поездка','trip'],['das Gepäck','nur Singular','багаж','luggage'],['der Koffer','die Koffer','чемодан','suitcase'],['der Rucksack','die Rucksäcke','рюкзак','backpack'],
+ ['die Tasche','die Taschen','сумка','bag'],['der Reisepass','die Reisepässe','загранпаспорт','passport'],['die Sonnenbrille','die Sonnenbrillen','солнцезащитные очки','sunglasses'],
+ ['die Wasserflasche','die Wasserflaschen','бутылка для воды','water bottle'],['der Akku','die Akkus','аккумулятор (телефона и т. п.)','(rechargeable) battery'],['die Zahnbürste','die Zahnbürsten','зубная щётка','toothbrush'],
+ ['die Kleidung','nur Singular','одежда','clothes'],['Ich habe … mit.','','У меня с собой …','I have … with me.'],['die Stimme','die Stimmen','голос','voice'],['früh','','рано','early'],['spät','','поздно','late'],['pünktlich','','вовремя','on time']
+]},
+{id:'v17', t:'Separable verbs (lesson 10)', w:[
+ ['abfliegen','du fliegst … ab','вылетать','to take off, depart (plane)'],['abfahren','du fährst … ab','отправляться, уезжать','to depart'],['abholen','du holst … ab','забирать, встречать','to pick up'],
+ ['ankommen','du kommst … an','прибывать','to arrive'],['anrufen','du rufst … an','звонить','to call'],['ankreuzen','du kreuzt … an','отмечать крестиком','to tick'],
+ ['aufstehen','du stehst … auf','вставать','to get up'],['aufwachen','du wachst … auf','просыпаться','to wake up'],['aufräumen','du räumst … auf','убирать','to tidy up'],
+ ['aufmachen','du machst … auf','открывать','to open'],['zumachen','du machst … zu','закрывать','to close'],['aussteigen','du steigst … aus','выходить (из транспорта)','to get off'],
+ ['einsteigen','du steigst … ein','садиться (в транспорт)','to get on'],['umsteigen','du steigst … um','делать пересадку','to change (trains)'],['einkaufen','du kaufst … ein','делать покупки','to go shopping'],
+ ['einladen','du lädst … ein','приглашать','to invite'],['ausfüllen','du füllst … aus','заполнять','to fill in'],['aussehen','du siehst … aus','выглядеть','to look (like)'],
+ ['anfangen','du fängst … an','начинать','to begin'],['mitkommen','du kommst … mit','идти вместе','to come along'],['mitbringen','du bringst … mit','приносить с собой','to bring along'],
+ ['vorlesen','du liest … vor','читать вслух','to read aloud'],['zuhören','du hörst … zu','слушать (кого-то)','to listen'],['zurückkommen','du kommst … zurück','возвращаться','to come back'],
+ ['zurückgeben','du gibst … zurück','возвращать (что-то)','to give back'],['fernsehen','du siehst … fern','смотреть телевизор','to watch TV'],['weggehen','du gehst … weg','уходить; (австр.) ходить развлекаться','to leave; (Austrian) to go out'],
+ ['herstellen','du stellst … her','производить','to produce'],['bezahlen','du bezahlst (не отделяется)','платить','to pay'],['beginnen','du beginnst (не отделяется)','начинать(ся)','to begin, start'],
+ ['bekommen','du bekommst (не отделяется)','получать','to get, receive'],['besuchen','du besuchst (не отделяется)','навещать, посещать','to visit'],['bestellen','du bestellst (не отделяется)','заказывать','to order'],
+ ['empfehlen','du empfiehlst (не отделяется)','советовать','to recommend'],['erklären','du erklärst (не отделяется)','объяснять','to explain'],['erzählen','du erzählst (не отделяется)','рассказывать','to tell'],
+ ['verstehen','du verstehst (не отделяется)','понимать','to understand'],['vergessen','du vergisst (не отделяется)','забывать','to forget'],['verdienen','du verdienst (не отделяется)','зарабатывать','to earn'],
+ ['gefallen','es gefällt mir (не отделяется)','нравиться','to please, like'],['entscheiden','du entscheidest (не отделяется)','решать','to decide'],['zerstören','du zerstörst (не отделяется)','разрушать','to destroy']
 ]}
 ];

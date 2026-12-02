@@ -138,10 +138,15 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-vis
 <script src="tests.js"></script>
 <script src="lessons.js"></script>
 <script src="lessons2.js"></script>
+<script src="lessons3.js"></script>
 <script src="vocab.js"></script>
+<script src="en.js"></script>
+<script src="en_theory.js"></script>
+<script src="apply_lang.js"></script>
 <script src="i18n.js"></script>
 <script>
 {
+const RU=()=>!!(window.ZT_LANG&&ZT_LANG()==='ru');
 const TESTS=window.TESTS||[],LESSONS=window.LESSONS||[],ALL=TESTS.concat(LESSONS);
 function buildMix(ref){return {id:'MIX',title:'Mix of all chapters',items:ref.map(([l,i])=>LESSONS.find(x=>x.id===l).items[i]),ref}}
 function newMix(n){const all=[];LESSONS.forEach(l=>l.items.forEach((_,i)=>all.push([l.id,i])));return buildMix(shuffle(all).slice(0,n))}
@@ -149,7 +154,7 @@ const LIMIT=60*60;
 const app=document.getElementById('app');
 let T=null,S=null,tick=null,lastInput=null;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const norm=s=>(s||'').toLowerCase().replace(/[’'„“"«».,!?;:()]/g,' ').replace(/[–—-]/g,' ').replace(/\s+/g,' ').trim();
+const norm=s=>(s||'').toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[’'„“"«».,!?;:()]/g,' ').replace(/[–—-]/g,' ').replace(/\s+/g,' ').trim();
 const key=id=>'zt-a1-'+id;
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1900)}
@@ -169,11 +174,11 @@ function grade(q,a){
   case 'fill':
    if(q.set){const got=new Set(String(a).split(/[,;\n]+/).map(norm));return q.set.filter(w=>got.has(w)).length/q.set.length}
    return q.a.map(norm).includes(norm(a))?1:0;
-  case 'short':return q.a.includes(norm(a))?1:0;
+  case 'short':return q.a.map(norm).includes(norm(a))?1:0;
   case 'multi':{let c=0;q.a.forEach((acc,k)=>{if(acc.map(norm).includes(norm(a[k])))c++});return c/q.a.length}
   case 'sel':{let c=0;q.rows.forEach((r,k)=>{if(a[k]===r[1])c++});return c/q.rows.length}
   case 'gap':{let c=0;q.a.forEach((x,k)=>{if(a[k]===x)c++});return c/q.a.length}
-  case 'order':{const s=norm(a.map(i=>q.w[i]).join(' '));return q.a.includes(s)?1:0}
+  case 'order':{const s=norm(a.map(i=>q.w[i]).join(' '));return q.a.map(norm).includes(s)?1:0}
   case 'read':return rowsScore(q.rows,a);
   case 'listen':return q.rows?rowsScore(q.rows,a):(a===q.a?1:0);
  }
@@ -230,27 +235,27 @@ function openDeck(id,words){
 function drawCard(){
  clearInterval(tick);
  if(F.i>=F.list.length)return fcDone();
- const w=F.list[F.i],de=F.dir==='de';
+ const w0=F.list[F.i],w=RU()?w0:[w0[0],w0[1],w0[3],w0[2]],de=F.dir==='de';
  const front=de?`<div class="word">${colorDe(w[0])}</div>${w[1]?`<div class="pl">${esc(w[1])}</div>`:''}`:`<div class="tr">${esc(w[2])}</div><div class="tr2">${esc(w[3])}</div>`;
  const back=de?`<div class="tr">${esc(w[2])}</div><div class="tr2">${esc(w[3])}</div>`:`<div class="word">${colorDe(w[0])}</div>${w[1]?`<div class="pl">${esc(w[1])}</div>`:''}`;
  const sayBtn='<button class="say" data-say aria-label="Pronounce"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0014 8v8a4.5 4.5 0 002.5-4z"/></svg></button>';
  app.innerHTML=`<div class="bar"><div><span class="note">Flashcards</span><h2>${esc(F.title)}</h2></div><button class="btn sm ghost" id="home">Back</button></div>
  <div class="fcbar"><span class="note">Card ${F.i+1} of ${F.list.length} · known ${F.ok} · to repeat ${F.miss.length}</span>
- <div class="seg"><button data-dir="de" class="${de?'on':''}">DE → RU/EN</button><button data-dir="ru" class="${de?'':'on'}">RU/EN → DE</button></div></div>
+ <div class="seg"><button data-dir="de" class="${de?'on':''}">${RU()?'DE → RU':'DE → EN'}</button><button data-dir="ru" class="${de?'':'on'}">${RU()?'RU → DE':'EN → DE'}</button></div></div>
  <div class="fc ${F.flip?'flip':''}" id="card"><div class="fcin"><div class="face front">${front}${de?sayBtn:''}<div class="hint">Tap the card to flip</div></div><div class="face back">${back}${de?'':sayBtn}</div></div></div>
  <div class="kb"><button class="btn ghost" id="no">✕ Don’t know</button><button class="btn" id="yes">✓ Know</button></div>
  <p class="legend">Colours: <b class="m">der</b> masculine · <b class="f">die</b> feminine · <b class="n">das</b> neuter. Keys: Space = flip, ← = don’t know, → = know.</p>`;
  document.getElementById('home').onclick=()=>{F=null;home()};
  const card=document.getElementById('card');
- card.onclick=e=>{if(e.target.closest('[data-say]')){e.stopPropagation();sayDe(w[0]);return}F.flip=!F.flip;card.classList.toggle('flip',F.flip)};
+ card.onclick=e=>{if(e.target.closest('[data-say]')){e.stopPropagation();sayDe(w0[0]);return}F.flip=!F.flip;card.classList.toggle('flip',F.flip)};
  app.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>{F.dir=b.dataset.dir;store.set('zt-fc-dir',F.dir);F.flip=false;drawCard()});
- const mark=k=>{const st=fcStore.get(),key=vk(w);st[key]=k?Math.max(1,(st[key]||0)+1):-1;fcStore.set(st);if(k)F.ok++;else F.miss.push(w);F.i++;F.flip=false;drawCard()};
+ const mark=k=>{const st=fcStore.get(),key=vk(w0);st[key]=k?Math.max(1,(st[key]||0)+1):-1;fcStore.set(st);if(k)F.ok++;else F.miss.push(w0);F.i++;F.flip=false;drawCard()};
  document.getElementById('no').onclick=()=>mark(false);document.getElementById('yes').onclick=()=>mark(true);
 }
 function fcDone(){
  app.innerHTML=`<div class="bar"><h1>${esc(F.title)}</h1><button class="btn sm ghost" id="home">Back</button></div>
  <section class="paper"><div class="score">${F.ok}/${F.list.length}</div><p style="font-size:19px;margin:8px 0 0">Known: <b>${F.ok}</b> · To repeat: <b>${F.miss.length}</b></p>
- ${F.miss.length?`<div class="passage" style="margin-top:14px">${F.miss.map(w=>`<div>${colorDe(w[0])} — ${esc(w[2])}</div>`).join('')}</div>`:''}
+ ${F.miss.length?`<div class="passage" style="margin-top:14px">${F.miss.map(w=>`<div>${colorDe(w[0])} — ${esc(RU()?w[2]:w[3])}</div>`).join('')}</div>`:''}
  <div class="btns">${F.miss.length?'<button class="btn red" id="rep">Repeat the ones I didn’t know</button>':''}<button class="btn ghost" id="again">Whole deck again</button></div></section>`;
  document.getElementById('home').onclick=()=>{F=null;home()};
  const r=document.getElementById('rep');if(r)r.onclick=()=>openDeck(F.id,F.miss);
@@ -269,11 +274,11 @@ function start(t,a){T=t;let order=[...T.items.keys()];if(a==='exam'){const ess=o
 function home(){
  clearInterval(tick);try{speechSynthesis.cancel()}catch(e){}
  app.innerHTML=`<h1>Zwischentest A1 — textbook &amp; trainer</h1>
- <p class="sub">Deutsch-Sprachkurs 1 · Momente A1, lessons 1–9. Theory and explanations are in Russian; the interface is in English.</p>
+ <p class="sub">Deutsch-Sprachkurs 1 · Momente A1, lessons 1–10. Final test (Abschlusstest): Monday 25.01 — grammar, listening, reading, writing. Language: EN / RU switch at the bottom right.</p>
  <div class="sec">TEXTBOOK · theory + exercises by topic</div>
  <div class="tests">${LESSONS.map(t=>card(t,true)).join('')}</div>
  <div class="tests"><div class="tcard"><div><h2>Mix of all chapters</h2><p>25 random textbook exercises — a new set every time · ${LESSONS.reduce((s,l)=>s+l.items.length,0)} exercises in the bank</p>${(()=>{const s=store.get(key('MIX'));return s&&s.done?`<div class="last">Last mix: <b>${s.pct}%</b></div>`:s&&!s.done?'<div class="last">Unfinished mix</div>':''})()}</div><div class="btns">${(()=>{const s=store.get(key('MIX'));return s&&!s.done?'<button class="btn sm" data-a="mixresume" data-id="MIX">Continue</button>':''})()}<button class="btn sm red" data-a="mix" data-id="MIX">New mix</button></div></div></div>
- <div class="sec">FLASHCARDS · all vocabulary from lessons 1–9</div>
+ <div class="sec">FLASHCARDS · all vocabulary from the lessons</div>
  <div class="decks">${deckCards()}</div>
  <div class="sec">PRACTICE TESTS · exam simulation</div>
  <div class="tests">${TESTS.map(t=>card(t,false)).join('')}</div>
@@ -443,7 +448,7 @@ function fbHTML(q,qi){
  return `<div class="fb ${c}"><b class="t">${t}</b><div>Your answer: <span class="ans">${esc(ansText(q,a))}</span></div>
  <div>Correct answer: <span class="ans">${esc(rightText(q))}</span></div>${script}<p>${q.ex||''}</p></div>`;
 }
-function askText(q,qi){return `Question from the trainer (${T.title}):\n${(q.q||'').replace(/___/g,'___')}${q.grid?'\n'+q.grid:''}${q.text?'\nТекст: '+q.text:''}\nМой ответ: ${ansText(q,S.ans[qi])}\nОбъясни, пожалуйста: `}
+function askText(q,qi){const ru=window.ZT_LANG&&ZT_LANG()==='ru';return `${ru?'Вопрос из тренажёра':'Question from the trainer'} (${T.title}):\n${q.q||''}${q.grid?'\n'+q.grid:''}${q.text?'\n'+(ru?'Текст: ':'Text: ')+q.text:''}\n${ru?'Мой ответ: ':'My answer: '}${ansText(q,S.ans[qi])}\n${ru?'Объясни, пожалуйста: ':'Please explain: '}`}
 
 function results(){
  clearInterval(tick);
@@ -459,8 +464,8 @@ function results(){
  document.getElementById('home').onclick=home;
  document.getElementById('again').onclick=()=>{store.del(key(T.id));home()};
  document.getElementById('wrong').onclick=()=>{
-  const lines=wrong.map(k=>{const q=T.items[k];return `• ${(q.q||'').replace(/\n/g,' ')}${q.t==='essay'?'\n  мой текст: '+(S.ans[k]||''):'\n  мой ответ: '+ansText(q,S.ans[k])}`});
-  copy(`Результат (${T.title}): ${pct}%.\nРазбери со мной ошибки:\n${lines.join('\n')}`,'Copied — paste it into the chat')};
+  const lines=wrong.map(k=>{const q=T.items[k];return `• ${(q.q||'').replace(/\n/g,' ')}${q.t==='essay'?'\n  '+(RU()?'мой текст: ':'my text: ')+(S.ans[k]||''):'\n  '+(RU()?'мой ответ: ':'my answer: ')+ansText(q,S.ans[k])}`});
+  copy(RU()?`Результат (${T.title}): ${pct}%.\nРазбери со мной ошибки:\n${lines.join('\n')}`:`Result (${T.title}): ${pct}%.\nPlease go through my mistakes with me:\n${lines.join('\n')}`,'Copied — paste it into the chat')};
 }
 home();
 }

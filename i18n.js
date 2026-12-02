@@ -37,7 +37,7 @@ const EXACT={
  'Family':'Семья','Flat & rooms':'Квартира и комнаты','Furniture & appliances':'Мебель и техника','Things (Ist das ein …?)':'Предметы (Ist das ein …?)',
  'Office & appointments':'Офис и встречи','Free time & hobbies':'Свободное время и хобби','Time: days, times of day, months':'Время: дни, части дня, месяцы',
  'Food & drinks':'Еда и напитки','Restaurant & shopping':'Ресторан и покупки','Key verbs':'Главные глаголы','Question words & small words':'Вопросительные и служебные слова',
- 'Transport (lesson 10)':'Транспорт (урок 10)','Separable verbs (lesson 10)':'Глаголы с приставками (урок 10)',
+ 'Transport (lesson 10)':'Транспорт и багаж (урок 10)','Separable verbs (lesson 10)':'Глаголы с приставками (урок 10)',
  'Picture cards: clothes ★':'Карточки Linie 1: одежда ★','Picture cards: body & health ★':'Карточки Linie 1: тело и здоровье ★','Picture cards: city & transport ★':'Карточки Linie 1: город и транспорт ★'
 };
 const PART=[
@@ -94,7 +94,7 @@ const HOWTO_RU=`<h2>Как пользоваться</h2>
  <p><b>Пробные тесты</b>. Экзамен: 60 минут, случайный порядок, назад нельзя, аудио максимум 2 раза. Учебный режим: проверка и объяснение сразу.</p>
  <p class="note">Аудио озвучивает синтезатор речи браузера. Кнопки ä ö ü ß под полями ввода вставляют буквы.</p>`;
 function howto(){if(lang!=='ru')return;document.querySelectorAll('section.paper').forEach(s=>{const h=s.querySelector('h2');if(h&&h.textContent.trim()==='How to use')s.innerHTML=HOWTO_RU})}
-function subtitle(){if(lang!=='ru')return;const p=document.querySelector('#app > p.sub');if(p&&/^Deutsch-Sprachkurs 1 · Momente A1/.test(p.textContent))p.textContent='Deutsch-Sprachkurs 1 · Momente A1. Теория и объяснения — на русском.'}
+function subtitle(){if(lang!=='ru')return;const p=document.querySelector('#app > p.sub');if(p&&/^Deutsch-Sprachkurs 1 · Momente A1/.test(p.textContent))p.textContent='Deutsch-Sprachkurs 1 · Momente A1, уроки 1–10. Итоговый тест (Abschlusstest): понедельник 25.01 — грамматика, аудирование, чтение, письмо. Теория и объяснения — на русском.'}
 const obs=new MutationObserver(()=>{obs.disconnect();howto();subtitle();walk(document.body);start()});
 function start(){obs.observe(document.body,{childList:true,subtree:true,characterData:true})}
 // переключатель
