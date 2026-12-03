@@ -6,9 +6,10 @@ const EXACT={
  'FLASHCARDS · all vocabulary from lessons 1–9':'КАРТОЧКИ · вся лексика уроков 1–9',
  'FLASHCARDS · all vocabulary from the lessons':'КАРТОЧКИ · вся лексика уроков',
  'PRACTICE TESTS · exam simulation':'ПРОБНЫЕ ТЕСТЫ · симуляция экзамена',
+ 'Tests':'Тесты','Result':'Результат','Try again':'Ещё раз','Course scale: 86% sehr gut, 74% gut, 62% befriedigend, 50% genügend. The essay is not included in the percentage; the teacher grades it.':'Шкала курса: 86% sehr gut, 74% gut, 62% befriedigend, 50% genügend. Сочинение в процент не входит — его оценивает преподаватель.','All questions':'Все вопросы','Continue where you stopped:':'Продолжить с места остановки:','Continue exercises →':'Продолжить упражнения →',
  'Theory':'Теория','Exercises':'Упражнения','Exam':'Экзамен','Practice':'Учебный','Continue':'Продолжить','Review':'Разбор',
  'New mix':'Новый микс','Mix of all chapters':'Микс по всем главам','How to use':'Как пользоваться',
- 'Exit':'Выйти','Next →':'Дальше →','← Back':'← Назад','Check':'Проверить','Finish':'Итог','Copy for Claude':'Скопировать для Claude',
+ 'Exit':'Выйти','Next →':'Дальше →','← Back':'← Назад','Check':'Проверить','Finish':'Завершить','Copy for Claude':'Скопировать для Claude',
  'Next page →':'Следующая страница →','Submit':'Сдать','Reset':'Сбросить','Transcript':'Текст','Transcript:':'Текст:',
  'Practice mode':'Учебный режим','Exam · no going back':'Экзамен · назад нельзя','Chapter theory (open)':'Теория главы (открыть)',
  'Contents':'К оглавлению','All tests':'К списку тестов','Start over':'Пройти заново','Practise my mistakes':'Повторить только ошибки','Copy mistakes for Claude':'Скопировать ошибки для Claude',
@@ -22,7 +23,7 @@ const EXACT={
  'Repeat the ones I didn’t know':'Повторить незнакомые','Whole deck again':'Всю колоду заново','All lesson words':'Все слова уроков',
  'Hard words (“don’t know”)':'Трудные слова («не знаю»)','Hard words':'Трудные слова','No words in this deck':'В этой колоде нет слов',
  'Copied — paste it into the Claude chat':'Скопировано — вставь в чат с Claude','Copied — paste it into the chat':'Скопировано — вставь в чат',
- 'Could not copy':'Не удалось скопировать','Copy not available':'Копирование недоступно','Loading …':'Загрузка …','Last result:':'Последний результат:','Last mix:':'Последний микс:','Known:':'Знаю:','To repeat:':'Повторить:','Colours:':'Цвета:','masculine ·':'мужской род ·','feminine ·':'женский род ·','neuter. Keys: Space = flip, ← = don’t know, → = know.':'средний род. Клавиши: пробел — перевернуть, ← — не знаю, → — знаю.',
+ 'Could not copy':'Не удалось скопировать','Copy not available':'Копирование недоступно','Loading …':'Загрузка …','Last result:':'Последний результат:','Last mix:':'Последний микс:','Known:':'Знаю:','To repeat:':'Повторить:','Colours:':'Цвета:','masculine ·':'мужской род ·','feminine ·':'женский род ·','neuter. Keys: Space = flip, ← = don’t know, → = know.':'средний род. Клавиши: пробел — перевернуть, ← — не знаю, → — знаю.','neuter. ':'средний род. ','neuter.':'средний род.','Keys: Space = flip, ← = don’t know, → = know.':'Клавиши: пробел — перевернуть, ← — не знаю, → — знаю.',
  // главы
  '1. Verbs in the present tense (Präsens)':'1. Глаголы в настоящем времени (Präsens)','2. können, möchten, mögen + sentence bracket':'2. können, möchten, mögen + рамка предложения',
  '3. Word order and questions':'3. Порядок слов и вопросы','4. Articles: der / die / das, ein / kein, nicht':'4. Артикли: der / die / das, ein / kein, nicht',
@@ -40,12 +41,17 @@ const EXACT={
  'Transport (lesson 10)':'Транспорт и багаж (урок 10)','Separable verbs (lesson 10)':'Глаголы с приставками (урок 10)',
  'Picture cards: clothes ★':'Карточки Linie 1: одежда ★','Picture cards: body & health ★':'Карточки Linie 1: тело и здоровье ★','Picture cards: city & transport ★':'Карточки Linie 1: город и транспорт ★'
 };
+const pl=(n,a,b,c)=>{n=+n;const m=n%10,k=n%100;return n+' '+(m===1&&k!==11?a:m>=2&&m<=4&&(k<12||k>14)?b:c)};
 const PART=[
+ [/^Question (\d+)$/,'Вопрос $1'],[/^Play$/,'Слушать'],[/^Pronounce$/,'Произнести'],[/^Your answer$/,'Твой ответ'],
+ [/^([\d,]+) of (\d+) points$/,'$1 из $2 баллов'],
+ [/^(\d+) days to the exam$/,(_,n)=>'до экзамена '+pl(n,'день','дня','дней')],[/^(\d+) chapters$/,(_,n)=>pl(n,'глава','главы','глав')],[/^(\d+) words$/,(_,n)=>pl(n,'слово','слова','слов')],[/^(\d+) tests$/,(_,n)=>pl(n,'тест','теста','тестов')],
+ [/^question (\d+) of (\d+)$/,'вопрос $1 из $2'],[/^All questions · correct (\d+) · wrong (\d+)$/,'Все вопросы · верно $1 · ошибок $2'],[/^Unfinished attempt · question (\d+) of (\d+)$/,'Не закончено · вопрос $1 из $2'],
  [/^Question (\d+) of (\d+)$/,'Вопрос $1 из $2'],[/^Unanswered: (\d+)\. Submit anyway$/,'Без ответа: $1. Всё равно сдать'],
  [/^Plays left: (\d+)$/,'Осталось прослушиваний: $1'],[/^Partly: (\d+)%$/,'Частично: $1%'],[/^Sentences: (\d+) of 6$/,'Предложений: $1 из 6'],
  [/^Last result: $/,'Последний результат: '],[/^Last mix: $/,'Последний микс: '],[/^Result · /,'Результат · '],
- [/^Exercises \((\d+)\) →$/,'Упражнения ($1) →'],[/^(\d+) exercises$/,'$1 упражнений'],[/^(\d+) tasks$/,'$1 заданий'],[/^time (.+)$/,'время $1'],[/^of (\d+) points$/,'из $1 баллов'],
- [/^(\d+) words · known (\d+)$/,'$1 слов · знаю $2'],[/^Card (\d+) of (\d+) · known (\d+) · to repeat (\d+)$/,'Карточка $1 из $2 · знаю $3 · повторить $4'],
+ [/^Exercises \((\d+)\) →$/,'Упражнения ($1) →'],[/^(\d+) exercises$/,(_,n)=>pl(n,'упражнение','упражнения','упражнений')],[/^(\d+) tasks$/,(_,n)=>pl(n,'задание','задания','заданий')],[/^time (.+)$/,'время $1'],[/^of (\d+) points$/,'из $1 баллов'],
+ [/^(\d+) words · known (\d+)$/,(_,n,k)=>pl(n,'слово','слова','слов')+' · знаю '+k],[/^Card (\d+) of (\d+) · known (\d+) · to repeat (\d+)$/,'Карточка $1 из $2 · знаю $3 · повторить $4'],
  [/^ of (\d+) points/,' из $1 баллов'],[/ · time /,' · время '],[/^Known: $/,'Знаю: '],[/^ · To repeat: $/,' · Повторить: '],
  [/^25 random textbook exercises — a new set every time · (\d+) exercises in the bank$/,'25 случайных упражнений из учебника — каждый раз новый набор · $1 упражнений в банке']
 ];
@@ -92,9 +98,9 @@ const HOWTO_RU=`<h2>Как пользоваться</h2>
  <p><b>Учебник</b>: прочитай теорию главы, потом сделай упражнения. Во время упражнений теорию можно открыть сверху. Главы 1–5 самые важные.</p>
  <p><b>Карточки</b>: вся лексика уроков — переворачивай, отмечай «знаю / не знаю», повторяй трудные.</p>
  <p><b>Пробные тесты</b>. Экзамен: 60 минут, случайный порядок, назад нельзя, аудио максимум 2 раза. Учебный режим: проверка и объяснение сразу.</p>
- <p class="note">Аудио озвучивает синтезатор речи браузера. Кнопки ä ö ü ß под полями ввода вставляют буквы.</p>`;
+ <p class="note">Аудио озвучивает синтезатор речи браузера. Кнопки ä ö ü ß под полями ввода вставляют буквы. На компьютере: клавиши 1–4 выбирают вариант, Enter — проверить / дальше.</p>`;
 function howto(){if(lang!=='ru')return;document.querySelectorAll('section.paper').forEach(s=>{const h=s.querySelector('h2');if(h&&h.textContent.trim()==='How to use')s.innerHTML=HOWTO_RU})}
-function subtitle(){if(lang!=='ru')return;const p=document.querySelector('#app > p.sub');if(p&&/^Deutsch-Sprachkurs 1 · Momente A1/.test(p.textContent))p.textContent='Deutsch-Sprachkurs 1 · Momente A1, уроки 1–10. Итоговый тест (Abschlusstest): понедельник 25.01 — грамматика, аудирование, чтение, письмо. Теория и объяснения — на русском.'}
+function subtitle(){if(lang!=='ru')return;const p=document.querySelector('#app > p.sub');if(p&&/^Deutsch-Sprachkurs 1 · Momente A1/.test(p.textContent))p.textContent='Deutsch-Sprachkurs 1 · Momente A1, уроки 1–10. Итоговый тест (Abschlusstest): понедельник 25.01 — грамматика, аудирование, чтение, письмо.'}
 const obs=new MutationObserver(()=>{obs.disconnect();howto();subtitle();walk(document.body);start()});
 function start(){obs.observe(document.body,{childList:true,subtree:true,characterData:true})}
 // переключатель

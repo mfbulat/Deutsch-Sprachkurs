@@ -128,7 +128,29 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-vis
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:10px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
 .toast.on{opacity:1}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
-@media(max-width:600px){.inl{width:6.6em!important}.qno b{font-size:38px}.gap{min-width:96px}.tcard{grid-template-columns:minmax(0,1fr)}}
+.tabs{position:sticky;top:0;z-index:5;display:flex;gap:6px;padding:10px 0;margin:22px 0 0;background:var(--bg)}
+.tabs button{flex:1;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font:700 15px Archivo,sans-serif;cursor:pointer;padding:0 8px}
+.tabs button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tabs button small{display:block;font:600 11px "Source Sans 3",sans-serif;opacity:.7}
+.chipd{display:inline-block;margin-top:12px;padding:5px 12px;border-radius:999px;background:var(--red);color:#fff;font:700 14px Archivo,sans-serif}
+.resume{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--paper);border:1.5px solid var(--ink)}
+.resume span{font-size:15px}.resume b{font-family:Archivo,sans-serif}
+.qtop{display:flex;gap:12px;align-items:center}.qtop .qt{flex:1}.qtop h2{font-size:19px}
+.pbar{height:6px;border-radius:3px;background:var(--chip);margin-top:12px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--ink)}
+.qmap{margin-top:8px}.qmap summary{cursor:pointer;font-size:14px;color:var(--mute);padding:4px 0;list-style:none}.qmap summary::-webkit-details-marker{display:none}.qmap summary::before{content:'▸ '}.qmap[open] summary::before{content:'▾ '}
+.qmap .cells{margin-top:6px}
+#nav{position:sticky;bottom:0;z-index:4;background:var(--paper);margin:18px calc(-1*clamp(18px,4vw,32px)) calc(-1*clamp(18px,4vw,32px));padding:12px clamp(18px,4vw,32px) calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);border-radius:0 0 14px 14px;flex-wrap:nowrap}
+#nav .btn{flex:1;padding:0 10px}#nav #prev{flex:0 0 auto}
+.opt.good,.tfb button.good,select.good,.gap.good,input.good{border-color:var(--ok)!important;box-shadow:inset 0 0 0 1px var(--ok);background:var(--okbg)!important;color:var(--ink)!important;opacity:1}
+.opt.badopt,.tfb button.badopt,select.badopt,.gap.badopt,input.badopt{border-color:var(--bad)!important;box-shadow:inset 0 0 0 1px var(--bad);background:var(--badbg)!important;color:var(--ink)!important;opacity:1}
+.opt input:disabled{opacity:1}
+@media(hover:none){.kbd{display:none}}
+.gobar{position:sticky;bottom:0;z-index:4;background:var(--bg);padding:12px 0 calc(12px + env(safe-area-inset-bottom));margin-top:10px;border-top:1px solid var(--line)}
+.deck .prog{max-width:none;height:4px;margin-top:10px}
+@media(max-width:600px){h1{font-size:28px}.sub{font-size:15px}.decks{grid-template-columns:1fr 1fr;gap:8px}.deck{padding:12px;min-height:0}.deck b{font-size:15px;line-height:1.2}.deck span{font-size:13px}.gobar #home2{display:none}.gobar .btn{flex:1}}
+@media(max-width:700px){.bank{position:sticky;bottom:calc(71px + env(safe-area-inset-bottom));z-index:3;background:var(--paper);padding-bottom:10px;margin-left:-4px;margin-right:-4px;padding-left:4px;padding-right:4px;gap:6px}.bank .chipw{min-height:36px;padding:4px 12px;font-size:15px}}
+.lnk{background:none;border:0;padding:8px 0;margin-top:6px;color:var(--mute);font:600 14px "Source Sans 3",sans-serif;text-decoration:underline;cursor:pointer}
+@media(max-width:600px){.inl{width:6.6em!important}.tcard{padding:14px 16px}.tcard h2{font-size:18px}.qno b{font-size:38px}.gap{min-width:96px}.tcard{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -220,7 +242,7 @@ const fcStore={get(){return store.get('zt-fc')||{}},set(v){store.set('zt-fc',v)}
 function deckCards(){
  const st=fcStore.get(),all=uniq(VOCAB.flatMap(d=>d.w)),known=w=>(st[vk(w)]||0)>0,hard=all.filter(w=>(st[vk(w)]||0)<0);
  const main=VOCAB.filter(d=>!d.extra),ex=VOCAB.filter(d=>d.extra);
- const one=(id,t,ws,c)=>`<button class="deck ${c||''}" data-deck="${id}"><b>${esc(t)}</b><span>${ws.length} words · known ${ws.filter(known).length}</span></button>`;
+ const one=(id,t,ws,c)=>{const k=ws.filter(known).length;return `<button class="deck ${c||''}" data-deck="${id}"><b>${esc(t)}</b><span>${ws.length} words · known ${k}</span><div class="prog"><i style="width:${ws.length?Math.round(k/ws.length*100):0}%"></i></div></button>`};
  return one('ALL','All lesson words',uniq(main.flatMap(d=>d.w)))+(hard.length?one('HARD','Hard words (“don’t know”)',hard,'hard'):'')+main.map(d=>one(d.id,d.t,d.w)).join('')+ex.map(d=>one(d.id,d.t+' ★',d.w)).join('');
 }
 const uniq=ws=>[...new Map(ws.map(w=>[vk(w),w])).values()];
@@ -236,7 +258,7 @@ function openDeck(id,words){
  F={id,title:deckTitle(id),list,i:0,flip:false,dir,type:store.get('zt-fc-type')||false,miss:[],ok:0};drawCard();window.scrollTo(0,0);
 }
 function drawCard(){
- clearInterval(tick);
+ clearInterval(tick);sub();
  if(F.i>=F.list.length)return fcDone();
  const w0=F.list[F.i],w=RU()?w0:[w0[0],w0[1],w0[3],w0[2]],de=F.dir==='de';
  const front=de?`<div class="word">${colorDe(w[0])}</div>${w[1]?`<div class="pl">${esc(w[1])}</div>`:''}`:`<div class="tr">${esc(w[2])}</div><div class="tr2">${esc(w[3])}</div>`;
@@ -249,7 +271,7 @@ function drawCard(){
  ${F.type&&!de?`<div class="fcbar"><input type="text" id="tin" autocomplete="off" spellcheck="false" placeholder="der / die / das …" style="flex:1"><button class="btn" id="tchk">Check</button></div><div id="tres" class="hint"></div>`:''}
  <div class="fc ${F.flip?'flip':''}" id="card"><div class="fcin"><div class="face front">${front}${de?sayBtn:''}<div class="hint">Tap the card to flip</div></div><div class="face back">${back}${de?'':sayBtn}</div></div></div>
  <div class="kb"><button class="btn ghost" id="no">✕ Don’t know</button><button class="btn" id="yes">✓ Know</button></div>
- <p class="legend">Colours: <b class="m">der</b> masculine · <b class="f">die</b> feminine · <b class="n">das</b> neuter. Keys: Space = flip, ← = don’t know, → = know.</p>`;
+ <p class="legend">Colours: <b class="m">der</b> masculine · <b class="f">die</b> feminine · <b class="n">das</b> neuter. <span class="kbd">Keys: Space = flip, ← = don’t know, → = know.</span></p>`;
  document.getElementById('home').onclick=()=>{F=null;home()};
  const card=document.getElementById('card');
  card.onclick=e=>{if(e.target.closest('[data-say]')){e.stopPropagation();sayDe(w0[0]);return}F.flip=!F.flip;card.classList.toggle('flip',F.flip)};
@@ -263,7 +285,7 @@ function drawCard(){
   F.flip=true;card.classList.add('flip');tin.disabled=true;const btn=document.getElementById('tchk');btn.textContent=RU()?'Дальше →':'Next →';btn.onclick=()=>mark(ok);btn.focus()};
   document.getElementById('tchk').onclick=chk;tin.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();if(tin.disabled)mark(norm(tin.value)===norm(w0[0]));else chk()}}}
 }
-function fcDone(){
+function fcDone(){sub();
  app.innerHTML=`<div class="bar"><h1>${esc(F.title)}</h1><button class="btn sm ghost" id="home">Back</button></div>
  <section class="paper"><div class="score">${F.ok}/${F.list.length}</div><p style="font-size:19px;margin:8px 0 0">Known: <b>${F.ok}</b> · To repeat: <b>${F.miss.length}</b></p>
  ${F.miss.length?`<div class="passage" style="margin-top:14px">${F.miss.map(w=>`<div>${colorDe(w[0])} — ${esc(RU()?w[2]:w[3])}</div>`).join('')}</div>`:''}
@@ -272,33 +294,49 @@ function fcDone(){
  const r=document.getElementById('rep');if(r)r.onclick=()=>openDeck(F.id,F.miss);
  document.getElementById('again').onclick=()=>openDeck(F.id);
 }
+document.addEventListener('keydown',e=>{
+ if(F||!document.getElementById('nav')||e.metaKey||e.ctrlKey||e.altKey)return;
+ const ae=document.activeElement,tag=ae&&ae.tagName;
+ if(e.key==='Enter'&&tag!=='TEXTAREA'&&tag!=='BUTTON'&&tag!=='SELECT'&&tag!=='SUMMARY'){const b=document.getElementById('check')||document.getElementById('next')||document.getElementById('fin');if(b){e.preventDefault();b.click()}return}
+ if(/^[1-9]$/.test(e.key)&&!/INPUT|TEXTAREA|SELECT/.test(tag)){const o=document.querySelectorAll('#body .opt input');const i=o[+e.key-1];if(i&&!i.disabled){i.click();e.preventDefault()}}
+});
 document.addEventListener('keydown',e=>{if(!F||!document.getElementById('card')||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;
  if(e.key===' '){e.preventDefault();document.getElementById('card').click()}else if(e.key==='ArrowLeft')document.getElementById('no').click();else if(e.key==='ArrowRight')document.getElementById('yes').click()});
 
 function card(t,isL){const s=store.get(key(t.id));
- const last=s&&s.done?`<div class="last">Last result: <b>${s.pct}%</b></div>${isL?`<div class="prog"><i style="width:${s.pct}%"></i></div>`:''}`:s&&!s.done?'<div class="last">Unfinished attempt</div>':'';
- const btns=isL?`<button class="btn sm red" data-a="read" data-id="${t.id}">Theory</button><button class="btn sm ghost" data-a="learn" data-id="${t.id}">Exercises</button>`
+ const last=s&&s.done?`<div class="last">Last result: <b>${s.pct}%</b></div>${isL?`<div class="prog"><i style="width:${s.pct}%"></i></div>`:''}`:s&&!s.done?`<div class="last">Unfinished attempt · question ${s.i+1} of ${s.order.length}</div>`:'';
+ const un=s&&!s.done;
+ const btns=isL?`<button class="btn sm ${un?'ghost':'red'}" data-a="read" data-id="${t.id}">Theory</button>${un?`<button class="btn sm red" data-a="resume" data-id="${t.id}">Continue</button>`:''}<button class="btn sm ghost" data-a="learn" data-id="${t.id}">${un?'Start over':'Exercises'}</button>`
   :`${s&&!s.done?`<button class="btn sm" data-a="resume" data-id="${t.id}">Continue</button>`:''}${s&&s.done?`<button class="btn sm ghost" data-a="review" data-id="${t.id}">Review</button>`:''}<button class="btn sm red" data-a="exam" data-id="${t.id}">Exam</button><button class="btn sm ghost" data-a="learn" data-id="${t.id}">Practice</button>`;
  return `<div class="tcard"><div><h2>${esc(t.title)}</h2><p>${esc(isL?t.goal:t.sub)} · ${t.items.length} ${isL?'exercises':'tasks'}</p>${last}</div><div class="btns">${btns}</div></div>`}
 function start(t,a){T=t;let order=[...T.items.keys()];if(a==='exam'){const ess=order.filter(i=>T.items[i].t==='essay');order=shuffle(order.filter(i=>T.items[i].t!=='essay')).concat(ess)}
  S={v:DV,mode:a,order,i:0,ans:{},chk:{},plays:{},perm:makePerm(T),start:Date.now(),done:false};save();render();window.scrollTo(0,0)}
-function home(){
+const EXAM=new Date('2027-01-25T09:00:00+01:00');
+function lastOpen(){let best=null;ALL.concat([{id:'MIX'}]).forEach(t=>{const s=store.get(key(t.id));if(s&&!s.done&&s.order&&(!best||(s.seen||s.start)>(best.s.seen||best.s.start)))best={t,s}});return best}
+const sub=()=>{try{if(!(history.state&&history.state.sub))history.pushState({sub:1},'')}catch(e){}};
+window.addEventListener('popstate',()=>{if(!(history.state&&history.state.sub)){F=null;home(true)}});
+function home(fromPop){
+ if(!fromPop&&history.state&&history.state.sub){history.back();return}
  clearInterval(tick);try{speechSynthesis.cancel()}catch(e){}
+ const tab=store.get('zt-tab')||'book',days=Math.ceil((EXAM-Date.now())/864e5),lo=lastOpen();
+ const words=new Set(VOCAB.flatMap(d=>d.w.map(vk))).size;
  app.innerHTML=`<h1>Zwischentest A1 — textbook &amp; trainer</h1>
- <p class="sub">Deutsch-Sprachkurs 1 · Momente A1, lessons 1–10. Final test (Abschlusstest): Monday 25.01 — grammar, listening, reading, writing. Language: EN / RU switch at the top right.</p>
- <div class="sec">TEXTBOOK · theory + exercises by topic</div>
- <div class="tests">${LESSONS.map(t=>card(t,true)).join('')}</div>
+ <p class="sub">Deutsch-Sprachkurs 1 · Momente A1, lessons 1–10. Final test (Abschlusstest): Monday 25.01 — grammar, listening, reading, writing.</p>
+ ${days>0?`<span class="chipd">${days} days to the exam</span>`:''}
+ ${lo?`<div class="resume"><span>Continue where you stopped:<br><b>${esc(lo.t.id==='MIX'?'Mix of all chapters':lo.t.title)}</b> · <span class="note">question ${lo.s.i+1} of ${lo.s.order.length}</span></span><button class="btn sm red" data-a="${lo.t.id==='MIX'?'mixresume':'resume'}" data-id="${lo.t.id}">Continue</button></div>`:''}
+ <nav class="tabs" role="tablist"><button data-tab="book" class="${tab==='book'?'on':''}">Textbook<small>${LESSONS.length} chapters</small></button><button data-tab="cards" class="${tab==='cards'?'on':''}">Flashcards<small>${words} words</small></button><button data-tab="tests" class="${tab==='tests'?'on':''}">Tests<small>${TESTS.length} tests</small></button></nav>
+ ${tab==='book'?`<div class="tests" style="margin-top:8px">${LESSONS.map(t=>card(t,true)).join('')}</div>
  <div class="tests"><div class="tcard"><div><h2>Mix of all chapters</h2><p>25 random textbook exercises — a new set every time · ${LESSONS.reduce((s,l)=>s+l.items.length,0)} exercises in the bank</p>${(()=>{const s=store.get(key('MIX'));return s&&s.done?`<div class="last">Last mix: <b>${s.pct}%</b></div>`:s&&!s.done?'<div class="last">Unfinished mix</div>':''})()}</div><div class="btns">${(()=>{const s=store.get(key('MIX'));return s&&!s.done?'<button class="btn sm" data-a="mixresume" data-id="MIX">Continue</button>':''})()}<button class="btn sm red" data-a="mix" data-id="MIX">New mix</button></div></div></div>
- <div class="sec">FLASHCARDS · all vocabulary from the lessons</div>
- <div class="decks">${deckCards()}</div>
- <div class="sec">PRACTICE TESTS · exam simulation</div>
- <div class="tests">${TESTS.map(t=>card(t,false)).join('')}</div>
+`:''}
+ ${tab==='cards'?`<div class="decks" style="margin-top:8px">${deckCards()}</div>`:''}
+ ${tab==='tests'?`<div class="tests" style="margin-top:8px">${TESTS.map(t=>card(t,false)).join('')}</div>`:''}
  <section class="paper"><h2>How to use</h2>
  <p><b>Textbook</b>: read the chapter theory, then do the exercises. The theory can be opened at the top while you practise. Chapters 1–5 matter most.</p>
  <p><b>Flashcards</b>: all vocabulary from lessons 1–9 — flip, mark “know / don’t know”, repeat the hard ones.</p>
  <p><b>Practice tests</b>. Exam: 60 minutes, random order, no going back, audio max. 2 plays. Practice: instant check and explanation.</p>
- <p class="note">Audio uses the browser’s speech synthesis. The ä ö ü ß buttons under input fields insert letters.</p></section>`;
+ <p class="note">Audio uses the browser’s speech synthesis. The ä ö ü ß buttons under input fields insert letters. On a computer: keys 1–4 pick an option, Enter = check / next.</p></section>`;
  app.querySelectorAll('[data-deck]').forEach(b=>b.onclick=()=>openDeck(b.dataset.deck));
+ app.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{store.set('zt-tab',b.dataset.tab);const y=document.querySelector('.tabs').offsetTop;home();if(window.scrollY>y)window.scrollTo(0,y)});
  app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const a=b.dataset.a;
   if(a==='mix'){const m=newMix(25);start(m,'learn');S.ref=m.ref;save();return}
   if(a==='mixresume'){S=store.get(key('MIX'));T=buildMix(S.ref);render();return}
@@ -308,39 +346,43 @@ function home(){
   start(t,a)});
 }
 function lesson(t){
- T=t;clearInterval(tick);
+ T=t;clearInterval(tick);sub();
  app.innerHTML=`<div class="bar"><div><span class="note">Textbook</span><h1>${esc(t.title)}</h1></div><button class="btn sm ghost" id="home">Contents</button></div>
  <p class="sub"><b>Goal:</b> ${esc(t.goal)}</p>
  <section class="paper theory">${t.theory.replace(/<table/g,'<div class="tbw"><table').replace(/<\/table>/g,'</table></div>')}</section>
- <div class="btns"><button class="btn red" id="go">Exercises (${t.items.length}) →</button><button class="btn ghost" id="home2">Contents</button></div>`;
+ <div class="btns gobar">${(()=>{const s=store.get(key(t.id));return s&&!s.done?'<button class="btn" id="cont">Continue exercises →</button>':''})()}<button class="btn red" id="go">Exercises (${t.items.length}) →</button><button class="btn ghost" id="home2">Contents</button></div>`;
  document.getElementById('home').onclick=home;document.getElementById('home2').onclick=home;
- document.getElementById('go').onclick=()=>start(t,'learn');window.scrollTo(0,0);
+ document.getElementById('go').onclick=()=>start(t,'learn');const ct=document.getElementById('cont');if(ct)ct.onclick=()=>{S=store.get(key(t.id));render();window.scrollTo(0,0)};window.scrollTo(0,0);
 }
 
 /* ---------- экран вопроса ---------- */
 const timeLeft=()=>Math.max(0,LIMIT-Math.floor((Date.now()-S.start)/1000));
 const fmtT=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
 function render(){
- clearInterval(tick);try{speechSynthesis.cancel()}catch(e){}
+ clearInterval(tick);sub();try{speechSynthesis.cancel()}catch(e){}
  if(S.done)return results();
  const learn=S.mode==='learn',qi=S.order[S.i],q=T.items[qi],a=S.ans[qi],chk=learn&&S.chk[qi],N=S.order.length;
  const cells=S.order.map((k,j)=>{let c='';if(learn&&S.chk[k])c=cls(grade(T.items[k],S.ans[k]));else if(S.ans[k]!=null&&S.ans[k]!=='')c='done';return `<button data-j="${j}" class="${c} ${j===S.i?'cur':''}" ${learn?'':'disabled'} aria-label="Question ${j+1}">${j+1}</button>`}).join('');
- app.innerHTML=`<div class="bar"><div><h2>${esc(T.title)}</h2><span class="note">${learn?'Practice mode':'Exam · no going back'}</span></div>
- <div class="btns" style="margin:0">${learn?'':`<div class="timer" id="tm">${fmtT(timeLeft())}</div>`}<button class="btn sm ghost" id="home">Exit</button></div></div>
- <div class="cells">${cells}</div>
+ const nr=S.order.filter(k=>learn&&S.chk[k]&&grade(T.items[k],S.ans[k])>=1).length,nw=S.order.filter(k=>learn&&S.chk[k]&&grade(T.items[k],S.ans[k])!==null&&grade(T.items[k],S.ans[k])<1).length;
+ S.seen=Date.now();
+ app.innerHTML=`<div class="qtop"><div class="qt"><h2>${esc(T.title)}</h2><span class="note">${learn?'Practice mode':'Exam · no going back'}</span></div>${learn?'':`<div class="timer" id="tm">${fmtT(timeLeft())}</div>`}<button class="btn sm ghost" id="home">Exit</button></div>
+ <div class="pbar"><i style="width:${Math.round(S.i/N*100)}%"></i></div>
+ <details class="qmap" ${matchMedia('(min-width:700px)').matches||store.get('zt-qmap')?'open':''}><summary>${learn?`All questions · correct ${nr} · wrong ${nw}`:'All questions'}</summary><div class="cells">${cells}</div></details>
  ${T.theory?`<details class="cheat"><summary>Chapter theory (open)</summary><div class="theory">${T.theory.replace(/<table/g,'<div class="tbw"><table').replace(/<\/table>/g,'</table></div>')}</div></details>`:''}
  <section class="paper"><div class="qno"><b>${S.i+1}</b><span>Question ${S.i+1} of ${N}</span></div>
- <div class="prompt">${esc(q.q||'')}</div><div id="body"></div><div id="fb"></div><div class="btns" id="nav"></div></section>`;
+ <div class="prompt">${esc(q.q||'')}</div><div id="body"></div><div id="fb"></div>${learn?'<button class="lnk" id="ask">Copy for Claude</button>':''}<div class="btns" id="nav"></div></section>`;
  body(q,qi,a,chk);
- if(chk)document.getElementById('fb').innerHTML=fbHTML(q,qi);
+ if(chk){document.getElementById('fb').innerHTML=fbHTML(q,qi);markBody(q,qi)}
  const nav=document.getElementById('nav');
- nav.innerHTML=learn?`${S.i>0?'<button class="btn ghost" id="prev">← Back</button>':''}${chk?'':'<button class="btn red" id="check">Check</button>'}${S.i<N-1?'<button class="btn" id="next">Next →</button>':'<button class="btn" id="fin">Finish</button>'}<button class="btn ghost" id="ask">Copy for Claude</button>`
+ nav.innerHTML=learn?`${S.i>0?'<button class="btn ghost" id="prev" aria-label="Back">←</button>':''}${chk?(grade(q,a)!==null&&grade(q,a)<1?'<button class="btn ghost" id="retry">Try again</button>':''):'<button class="btn red" id="check">Check</button>'}${S.i<N-1?'<button class="btn" id="next">Next →</button>':'<button class="btn" id="fin">Finish</button>'}`
   :`${S.i<N-1?'<button class="btn" id="next">Next page →</button>':'<button class="btn red" id="fin">Submit</button>'}`;
  const on=(id,f)=>{const e=document.getElementById(id);if(e)e.onclick=f};
  on('home',()=>{save();home()});
  on('prev',()=>{S.i--;save();render()});
+ on('retry',()=>{delete S.chk[qi];delete S.ans[qi];save();render()});
  on('next',()=>{S.i++;save();render();window.scrollTo(0,0)});
- on('check',()=>{S.chk[qi]=true;save();render()});
+ on('check',()=>{S.chk[qi]=true;save();render();const f=document.getElementById('fb');if(f&&f.getBoundingClientRect().bottom>innerHeight-80)f.scrollIntoView({block:'center'})});
+ const qm=app.querySelector('.qmap');if(qm)qm.ontoggle=()=>{if(!matchMedia('(min-width:700px)').matches)store.set('zt-qmap',qm.open)};
  on('fin',e=>{if(!learn){const miss=S.order.filter(k=>{const v=S.ans[k];return v==null||v===''}).length;const b=document.getElementById('fin');if(miss&&!b.dataset.sure){b.dataset.sure=1;b.textContent=`Unanswered: ${miss}. Submit anyway`;return}}finish()});
  on('ask',()=>copy(askText(q,qi),'Copied — paste it into the Claude chat'));
  app.querySelectorAll('.cells button').forEach(b=>{if(!b.disabled)b.onclick=()=>{S.i=+b.dataset.j;save();render()}});
@@ -421,6 +463,18 @@ function body(q,qi,a,lock){
   t.oninput=()=>{setA(qi,t.value);wc()};wc();bindKeys(b)}
 }
 
+function markBody(q,qi){
+ const b=document.getElementById('body'),a=S.ans[qi];if(!b)return;
+ const mc=q.t==='mc'||(q.t==='listen'&&!q.rows);
+ if(mc)b.querySelectorAll('.opt').forEach(l=>{const v=+l.querySelector('input').value;if(v===q.a)l.classList.add('good');else if(v===a)l.classList.add('badopt')});
+ if(q.t==='tf')b.querySelectorAll('.opt').forEach(l=>{const v=l.querySelector('input').dataset.v==='true';if(v===q.a)l.classList.add('good');else if(v===a)l.classList.add('badopt')});
+ const rows=q.t==='read'?q.rows:(q.t==='listen'&&q.rows);
+ if(rows)b.querySelectorAll('.tfb').forEach(g=>{const r=rows[+g.dataset.k];g.querySelectorAll('button').forEach(x=>{const v=x.dataset.v==='1';if(v===r[1])x.classList.add('good');else if(x.classList.contains('on'))x.classList.add('badopt')})});
+ if(q.t==='sel')b.querySelectorAll('select').forEach(s=>s.classList.add(s.value===q.rows[+s.dataset.k][1]?'good':'badopt'));
+ if(q.t==='gap')b.querySelectorAll('.gap').forEach(g=>{const k=+g.dataset.k;g.classList.add(a&&a[k]===q.a[k]?'good':'badopt')});
+ if(q.t==='multi')document.querySelectorAll('.prompt input').forEach(i=>{const k=+i.dataset.k;i.classList.add(q.a[k].map(norm).includes(norm(i.value))?'good':'badopt')});
+ if(q.t==='fill'||q.t==='short'){const i=document.getElementById('sa');if(i)i.classList.add(grade(q,a)>=1?'good':'badopt')}
+}
 /* ---------- ответы и разбор ---------- */
 function ansText(q,a){
  const empty=a==null||a===''||(Array.isArray(a)&&!a.some(x=>x!=null&&x!==''));
@@ -466,20 +520,21 @@ function results(){
  const pct=S.pct,note=pct>=86?'sehr gut':pct>=74?'gut':pct>=62?'befriedigend':pct>=50?'genügend':'nicht genügend';
  const used=S.mode==='exam'?fmtT(Math.min(LIMIT,Math.floor(((S.end||Date.now())-S.start)/1000))):null;
  const wrong=S.order.filter(k=>{const g=grade(T.items[k],S.ans[k]);return g===null||g<1});
- app.innerHTML=`<div class="bar"><h1>Result · ${esc(T.title)}</h1><button class="btn sm ghost" id="home">All tests</button></div>
+ app.innerHTML=`<div class="bar"><h1><span>Result</span> · <span>${esc(T.title)}</span></h1><button class="btn sm ghost" id="home">${(T.base||T).goal||T.id==='MIX'?'Contents':'All tests'}</button></div>
  <section class="paper"><div class="score">${pct}%</div>
- <p style="margin:6px 0 0;font-size:19px"><b>${note}</b> · ${(Math.round(S.pts*10)/10).toString().replace('.',',')} of ${S.max} points${used?` · time ${used}`:''}</p>
+ <p style="margin:6px 0 0;font-size:19px"><b>${note}</b> · <span>${(Math.round(S.pts*10)/10).toString().replace('.',',')} of ${S.max} points</span>${used?` · <span>time ${used}</span>`:''}</p>
  <p class="note">Course scale: 86% sehr gut, 74% gut, 62% befriedigend, 50% genügend. The essay is not included in the percentage; the teacher grades it.</p>
  <div class="btns">${wrong.filter(k=>T.items[k].t!=='essay').length?'<button class="btn red" id="redo">Practise my mistakes</button>':''}<button class="btn ${wrong.length?'ghost':'red'}" id="again">Start over</button><button class="btn ghost" id="wrong">Copy mistakes for Claude</button></div></section>
  <section class="paper"><h2>Review</h2>${S.order.map((k,j)=>{const q=T.items[k],c=cls(grade(q,S.ans[k]));return `<details class="rq" ${c!=='r'?'open':''}><summary><span class="dot" style="background:var(--${c==='r'?'ok':c==='w'?'bad':'part'})"></span><span><b>${j+1}.</b> ${esc((q.q||'').split('\n')[0])}</span></summary>${fbHTML(q,k)}</details>`}).join('')}</section>`;
  document.getElementById('home').onclick=home;
- document.getElementById('again').onclick=()=>{store.del(key(T.id));home()};
+ document.getElementById('again').onclick=()=>{store.del(key(T.id));if(T.id==='MIX'){const m=newMix(25);start(m,'learn');S.ref=m.ref;save()}else start(T,S.mode)};
  const rd=document.getElementById('redo');if(rd)rd.onclick=()=>{const base=T.base||T;const items=wrong.filter(k=>T.items[k].t!=='essay').map(k=>T.items[k]);start({id:base.id+'-fix',base,title:base.title+' · '+(RU()?'работа над ошибками':'mistakes'),theory:base.theory,items},'learn')};
  document.getElementById('wrong').onclick=()=>{
   const lines=wrong.map(k=>{const q=T.items[k];return `• ${(q.q||'').replace(/\n/g,' ')}${q.t==='essay'?'\n  '+(RU()?'мой текст: ':'my text: ')+(S.ans[k]||''):'\n  '+(RU()?'мой ответ: ':'my answer: ')+ansText(q,S.ans[k])}`});
   copy(RU()?`Результат (${T.title}): ${pct}%.\nРазбери со мной ошибки:\n${lines.join('\n')}`:`Result (${T.title}): ${pct}%.\nPlease go through my mistakes with me:\n${lines.join('\n')}`,'Copied — paste it into the chat')};
 }
-home();
+try{if(history.state&&history.state.sub)history.replaceState(null,'')}catch(e){}
+home(true);
 }
 </script>
 </body>
