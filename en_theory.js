@@ -29,7 +29,7 @@ L1:`
 <div class="err"><b>Your typical mistakes:</b> du <s>helfst</s> → hilfst · du <s>heißst</s> → heißt · Wann <s>kommen</s> du → kommst · ihr <s>seit</s> → seid · er <s>habt</s> → hat.</div>`,
 L2:`
 <h3>Forms</h3>
-<table class="tb"><tr><th></th><th>können (can)</th><th>möchten (would like)</th><th>mögen (to like)</th></tr>
+<table class="tb"><tr><th></th><th>können (can, be able to)</th><th>möchten (would like)</th><th>mögen (to like)</th></tr>
 <tr><td>ich</td><td><b>kann</b></td><td>möchte</td><td><b>mag</b></td></tr>
 <tr><td>du</td><td>kannst</td><td>möchtest</td><td>magst</td></tr>
 <tr><td>er/sie/es</td><td><b>kann</b></td><td>möchte</td><td><b>mag</b></td></tr>
@@ -56,7 +56,7 @@ L3:`
 <tr><td>Inversion</td><td>Am Montag</td><td><b>arbeite</b></td><td>ich.</td></tr>
 <tr><td>W-question</td><td>Wo</td><td><b>wohnst</b></td><td>du?</td></tr>
 <tr><td>Yes/no question</td><td colspan="2"><b>Wohnst</b> (position 1!)</td><td>du in Klagenfurt?</td></tr></table>
-<div class="tip"><b>Inversion:</b> if something other than the subject comes first (Heute, Am Abend, Hier, Dann), the verb is still in position 2 and the subject comes <b>after</b> the verb. “<s>Heute ich arbeite</s>” is wrong.</div>
+<div class="tip"><b>Inversion:</b> if something other than the subject comes first (Heute, Am Abend, Hier, Dann), the verb is still in position 2 and the subject comes <b>after</b> the verb. “<s>Heute ich arbeite</s>” is wrong (“Today I work” is fine in English, but not in German).</div>
 <h3>W-words</h3>
 <table class="tb"><tr><td><b>Wer?</b> who</td><td><b>Was?</b> what</td><td><b>Wo?</b> where</td><td><b>Woher?</b> where from</td></tr>
 <tr><td><b>Wann?</b> when</td><td><b>Wie?</b> how</td><td><b>Wie viel?</b> how much</td><td><b>Wie alt?</b> how old</td></tr>
@@ -84,7 +84,7 @@ L4:`
 <ul><li><b>kein</b> — negates a noun with ein or without an article: <i>Ich habe ein Auto → Ich habe kein Auto. Ich habe Zeit → Ich habe keine Zeit.</i></li>
 <li><b>nicht</b> — everything else: a verb, an adjective, a noun with der/mein: <i>Ich komme nicht. Das ist nicht teuer. Das ist nicht mein Handy.</i></li></ul>
 <h3>Pronouns follow grammatical gender</h3>
-<p>der → <b>er</b>, die → <b>sie</b>, das → <b>es</b>, plural → sie. <i>Der Tisch? <b>Er</b> ist praktisch.</i> (not “it”!)</p>`,
+<p>der → <b>er</b>, die → <b>sie</b>, das → <b>es</b>, plural → sie. <i>Der Tisch? <b>Er</b> ist praktisch.</i> (not es — even though English says “it”!)</p>`,
 L5:`
 <h3>What it is</h3>
 <p><b>Nominativ</b> — who/what does something (the subject). <b>Akkusativ</b> — whom/what (the direct object, what the action is aimed at).</p>
@@ -148,7 +148,7 @@ L9:`
 <tr><td>3:30</td><td><b>halb vier</b></td><td></td></tr><tr><td>3:35</td><td>fünf nach halb vier</td><td></td></tr>
 <tr><td>3:40</td><td>zwanzig vor vier</td><td>zehn nach halb vier</td></tr><tr><td>3:45</td><td>Viertel vor vier</td><td><b>dreiviertel vier</b></td></tr>
 <tr><td>3:50</td><td>zehn vor vier</td><td></td></tr></table>
-<div class="tip"><b>halb</b> always counts towards the <b>next</b> hour: halb vier = 3:30. The Austrian forms count the same way: <b>viertel vier</b> = a quarter of the way to four (3:15), <b>dreiviertel vier</b> = three quarters of the way (3:45).</div>
+<div class="tip"><b>halb</b> always counts towards the <b>next</b> hour: halb vier = 3:30. Careful: British “half three” = 3:30, but German “halb drei” = 2:30! The Austrian forms count the same way: <b>viertel vier</b> = a quarter of the way to four (3:15), <b>dreiviertel vier</b> = three quarters of the way (3:45).</div>
 <h3>Parts of the day and days of the week</h3>
 <p>am Morgen (Austrian: <b>in der Früh</b>), am Vormittag, am Mittag, am Nachmittag, am Abend, <b>in der Nacht</b>.</p>
 <p>Montag, Dienstag, Mittwoch, Donnerstag, Freitag, Samstag, Sonntag · das Wochenende.</p>

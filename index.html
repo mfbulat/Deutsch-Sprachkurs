@@ -128,7 +128,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-vis
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:10px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
 .toast.on{opacity:1}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
-@media(max-width:600px){.qno b{font-size:38px}.gap{min-width:96px}.tcard{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.inl{width:6.6em!important}.qno b{font-size:38px}.gap{min-width:96px}.tcard{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -139,6 +139,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-vis
 <script src="lessons.js"></script>
 <script src="lessons2.js"></script>
 <script src="lessons3.js"></script>
+<script src="lessons4.js"></script>
 <script src="vocab.js"></script>
 <script src="en.js"></script>
 <script src="en_theory.js"></script>
@@ -156,7 +157,8 @@ let T=null,S=null,tick=null,lastInput=null;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const norm=s=>(s||'').toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[’'„“"«».,!?;:()]/g,' ').replace(/[–—-]/g,' ').replace(/\s+/g,' ').trim();
 const key=id=>'zt-a1-'+id;
-const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const DV='2026-12-03';
+const store={get(k){try{const v=JSON.parse(localStorage.getItem(k));if(v&&typeof v==='object'&&'order' in v&&v.v!==DV)return null;return v}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1900)}
 function copy(t,msg){if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast(msg),()=>toast('Could not copy'));else toast('Copy not available')}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -207,7 +209,7 @@ function speak(lines,done){
 }
 const canSpeak=()=>'speechSynthesis' in window;
 
-function makePerm(t){const p={};t.items.forEach((q,i)=>{const n=q.t==='gap'?q.bank.length:q.t==='order'?q.w.length:q.o?q.o.length:0;if(n)p[i]=shuffle([...Array(n).keys()])});return p}
+function makePerm(t){const p={};t.items.forEach((q,i)=>{const n=q.t==='gap'?q.bank.length:q.t==='order'?q.w.length:q.o?q.o.length:(q.t==='sel'&&q.c.length>3)?q.c.length:0;if(n)p[i]=shuffle([...Array(n).keys()])});return p}
 const P=(qi,n)=>(S.perm&&S.perm[qi])||[...Array(n).keys()];
 /* ---------- главная ---------- */
 
@@ -230,7 +232,8 @@ function sayDe(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUttera
 function openDeck(id,words){
  const ws=words||deckWords(id);if(!ws.length){toast('No words in this deck');return}
  const dir=(store.get('zt-fc-dir'))||'de';
- F={id,title:deckTitle(id),list:shuffle([...ws]),i:0,flip:false,dir,miss:[],ok:0};drawCard();window.scrollTo(0,0);
+ const st0=fcStore.get(),sc=w=>st0[vk(w)]||0;const list=[...shuffle(ws.filter(w=>sc(w)<0)),...shuffle(ws.filter(w=>sc(w)===0)),...shuffle(ws.filter(w=>sc(w)>0)).sort((a,b)=>sc(a)-sc(b))];
+ F={id,title:deckTitle(id),list,i:0,flip:false,dir,type:store.get('zt-fc-type')||false,miss:[],ok:0};drawCard();window.scrollTo(0,0);
 }
 function drawCard(){
  clearInterval(tick);
@@ -242,6 +245,8 @@ function drawCard(){
  app.innerHTML=`<div class="bar"><div><span class="note">Flashcards</span><h2>${esc(F.title)}</h2></div><button class="btn sm ghost" id="home">Back</button></div>
  <div class="fcbar"><span class="note">Card ${F.i+1} of ${F.list.length} · known ${F.ok} · to repeat ${F.miss.length}</span>
  <div class="seg"><button data-dir="de" class="${de?'on':''}">${RU()?'DE → RU':'DE → EN'}</button><button data-dir="ru" class="${de?'':'on'}">${RU()?'RU → DE':'EN → DE'}</button></div></div>
+ <div class="fcbar"><label class="note" style="display:flex;gap:8px;align-items:center;cursor:pointer"><input type="checkbox" id="tmode" ${F.type?'checked':''} style="width:20px;height:20px;accent-color:var(--red)"> Type the answer (German with article)</label></div>
+ ${F.type&&!de?`<div class="fcbar"><input type="text" id="tin" autocomplete="off" spellcheck="false" placeholder="der / die / das …" style="flex:1"><button class="btn" id="tchk">Check</button></div><div id="tres" class="hint"></div>`:''}
  <div class="fc ${F.flip?'flip':''}" id="card"><div class="fcin"><div class="face front">${front}${de?sayBtn:''}<div class="hint">Tap the card to flip</div></div><div class="face back">${back}${de?'':sayBtn}</div></div></div>
  <div class="kb"><button class="btn ghost" id="no">✕ Don’t know</button><button class="btn" id="yes">✓ Know</button></div>
  <p class="legend">Colours: <b class="m">der</b> masculine · <b class="f">die</b> feminine · <b class="n">das</b> neuter. Keys: Space = flip, ← = don’t know, → = know.</p>`;
@@ -251,6 +256,12 @@ function drawCard(){
  app.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>{F.dir=b.dataset.dir;store.set('zt-fc-dir',F.dir);F.flip=false;drawCard()});
  const mark=k=>{const st=fcStore.get(),key=vk(w0);st[key]=k?Math.max(1,(st[key]||0)+1):-1;fcStore.set(st);if(k)F.ok++;else F.miss.push(w0);F.i++;F.flip=false;drawCard()};
  document.getElementById('no').onclick=()=>mark(false);document.getElementById('yes').onclick=()=>mark(true);
+ document.getElementById('tmode').onchange=e=>{F.type=e.target.checked;store.set('zt-fc-type',F.type);if(F.type&&de){F.dir='ru';store.set('zt-fc-dir','ru')}F.flip=false;drawCard()};
+ const tin=document.getElementById('tin');
+ if(tin){tin.focus();const chk=()=>{const want=w0[0].split(' / ')[0].replace(/\(.*?\)/g,'').replace(/[!?.…]/g,'').trim();const ok=norm(tin.value)===norm(want)||w0[0].split(' / ').some(x=>norm(x.replace(/\(.*?\)/g,''))===norm(tin.value));
+  const r=document.getElementById('tres');r.innerHTML=ok?'<b class="ok">✓ '+(RU()?'Верно':'Correct')+'</b>':'<b class="no">✕ '+(RU()?'Правильно':'Correct answer')+': </b>'+colorDe(w0[0]);
+  F.flip=true;card.classList.add('flip');tin.disabled=true;const btn=document.getElementById('tchk');btn.textContent=RU()?'Дальше →':'Next →';btn.onclick=()=>mark(ok);btn.focus()};
+  document.getElementById('tchk').onclick=chk;tin.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();if(tin.disabled)mark(norm(tin.value)===norm(w0[0]));else chk()}}}
 }
 function fcDone(){
  app.innerHTML=`<div class="bar"><h1>${esc(F.title)}</h1><button class="btn sm ghost" id="home">Back</button></div>
@@ -270,11 +281,11 @@ function card(t,isL){const s=store.get(key(t.id));
   :`${s&&!s.done?`<button class="btn sm" data-a="resume" data-id="${t.id}">Continue</button>`:''}${s&&s.done?`<button class="btn sm ghost" data-a="review" data-id="${t.id}">Review</button>`:''}<button class="btn sm red" data-a="exam" data-id="${t.id}">Exam</button><button class="btn sm ghost" data-a="learn" data-id="${t.id}">Practice</button>`;
  return `<div class="tcard"><div><h2>${esc(t.title)}</h2><p>${esc(isL?t.goal:t.sub)} · ${t.items.length} ${isL?'exercises':'tasks'}</p>${last}</div><div class="btns">${btns}</div></div>`}
 function start(t,a){T=t;let order=[...T.items.keys()];if(a==='exam'){const ess=order.filter(i=>T.items[i].t==='essay');order=shuffle(order.filter(i=>T.items[i].t!=='essay')).concat(ess)}
- S={mode:a,order,i:0,ans:{},chk:{},plays:{},perm:makePerm(T),start:Date.now(),done:false};save();render();window.scrollTo(0,0)}
+ S={v:DV,mode:a,order,i:0,ans:{},chk:{},plays:{},perm:makePerm(T),start:Date.now(),done:false};save();render();window.scrollTo(0,0)}
 function home(){
  clearInterval(tick);try{speechSynthesis.cancel()}catch(e){}
  app.innerHTML=`<h1>Zwischentest A1 — textbook &amp; trainer</h1>
- <p class="sub">Deutsch-Sprachkurs 1 · Momente A1, lessons 1–10. Final test (Abschlusstest): Monday 25.01 — grammar, listening, reading, writing. Language: EN / RU switch at the bottom right.</p>
+ <p class="sub">Deutsch-Sprachkurs 1 · Momente A1, lessons 1–10. Final test (Abschlusstest): Monday 25.01 — grammar, listening, reading, writing. Language: EN / RU switch at the top right.</p>
  <div class="sec">TEXTBOOK · theory + exercises by topic</div>
  <div class="tests">${LESSONS.map(t=>card(t,true)).join('')}</div>
  <div class="tests"><div class="tcard"><div><h2>Mix of all chapters</h2><p>25 random textbook exercises — a new set every time · ${LESSONS.reduce((s,l)=>s+l.items.length,0)} exercises in the bank</p>${(()=>{const s=store.get(key('MIX'));return s&&s.done?`<div class="last">Last mix: <b>${s.pct}%</b></div>`:s&&!s.done?'<div class="last">Unfinished mix</div>':''})()}</div><div class="btns">${(()=>{const s=store.get(key('MIX'));return s&&!s.done?'<button class="btn sm" data-a="mixresume" data-id="MIX">Continue</button>':''})()}<button class="btn sm red" data-a="mix" data-id="MIX">New mix</button></div></div></div>
@@ -370,7 +381,7 @@ function body(q,qi,a,lock){
   bindKeys(pr.parentElement)}
  if(q.t==='sel'){
   const v=a?[...a]:[];
-  b.innerHTML=q.rows.map((r,k)=>`<div class="mrow"><span>${r[0].replace(/___/g,'<b>___</b>')}</span><select data-k="${k}" ${dis}><option value="">Choose …</option>${q.c.map(c=>`<option ${v[k]===c?'selected':''}>${c}</option>`).join('')}</select></div>`).join('');
+  b.innerHTML=q.rows.map((r,k)=>`<div class="mrow"><span>${r[0].replace(/___/g,'<b>___</b>')}</span><select data-k="${k}" ${dis}><option value="">Choose …</option>${(q.c.length>3?P(qi,q.c.length).map(j=>q.c[j]):q.c).map(c=>`<option ${v[k]===c?'selected':''}>${c}</option>`).join('')}</select></div>`).join('');
   b.querySelectorAll('select').forEach(s=>s.onchange=()=>{v[+s.dataset.k]=s.value||null;setA(qi,q.rows.map((_,j)=>v[j]||null))})}
  if(q.t==='order'){
   const v=a?[...a]:[];
@@ -459,10 +470,11 @@ function results(){
  <section class="paper"><div class="score">${pct}%</div>
  <p style="margin:6px 0 0;font-size:19px"><b>${note}</b> · ${(Math.round(S.pts*10)/10).toString().replace('.',',')} of ${S.max} points${used?` · time ${used}`:''}</p>
  <p class="note">Course scale: 86% sehr gut, 74% gut, 62% befriedigend, 50% genügend. The essay is not included in the percentage; the teacher grades it.</p>
- <div class="btns"><button class="btn red" id="again">Start over</button><button class="btn ghost" id="wrong">Copy mistakes for Claude</button></div></section>
+ <div class="btns">${wrong.filter(k=>T.items[k].t!=='essay').length?'<button class="btn red" id="redo">Practise my mistakes</button>':''}<button class="btn ${wrong.length?'ghost':'red'}" id="again">Start over</button><button class="btn ghost" id="wrong">Copy mistakes for Claude</button></div></section>
  <section class="paper"><h2>Review</h2>${S.order.map((k,j)=>{const q=T.items[k],c=cls(grade(q,S.ans[k]));return `<details class="rq" ${c!=='r'?'open':''}><summary><span class="dot" style="background:var(--${c==='r'?'ok':c==='w'?'bad':'part'})"></span><span><b>${j+1}.</b> ${esc((q.q||'').split('\n')[0])}</span></summary>${fbHTML(q,k)}</details>`}).join('')}</section>`;
  document.getElementById('home').onclick=home;
  document.getElementById('again').onclick=()=>{store.del(key(T.id));home()};
+ const rd=document.getElementById('redo');if(rd)rd.onclick=()=>{const base=T.base||T;const items=wrong.filter(k=>T.items[k].t!=='essay').map(k=>T.items[k]);start({id:base.id+'-fix',base,title:base.title+' · '+(RU()?'работа над ошибками':'mistakes'),theory:base.theory,items},'learn')};
  document.getElementById('wrong').onclick=()=>{
   const lines=wrong.map(k=>{const q=T.items[k];return `• ${(q.q||'').replace(/\n/g,' ')}${q.t==='essay'?'\n  '+(RU()?'мой текст: ':'my text: ')+(S.ans[k]||''):'\n  '+(RU()?'мой ответ: ':'my answer: ')+ansText(q,S.ans[k])}`});
   copy(RU()?`Результат (${T.title}): ${pct}%.\nРазбери со мной ошибки:\n${lines.join('\n')}`:`Result (${T.title}): ${pct}%.\nPlease go through my mistakes with me:\n${lines.join('\n')}`,'Copied — paste it into the chat')};

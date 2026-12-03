@@ -11,14 +11,14 @@ const EXACT={
  'Exit':'Выйти','Next →':'Дальше →','← Back':'← Назад','Check':'Проверить','Finish':'Итог','Copy for Claude':'Скопировать для Claude',
  'Next page →':'Следующая страница →','Submit':'Сдать','Reset':'Сбросить','Transcript':'Текст','Transcript:':'Текст:',
  'Practice mode':'Учебный режим','Exam · no going back':'Экзамен · назад нельзя','Chapter theory (open)':'Теория главы (открыть)',
- 'Contents':'К оглавлению','All tests':'К списку тестов','Start over':'Пройти заново','Copy mistakes for Claude':'Скопировать ошибки для Claude',
+ 'Contents':'К оглавлению','All tests':'К списку тестов','Start over':'Пройти заново','Practise my mistakes':'Повторить только ошибки','Copy mistakes for Claude':'Скопировать ошибки для Claude',
  'Review':'Разбор','Correct':'Верно','Wrong':'Неверно','Checklist:':'Чек-лист:','Model answer:':'Образец:','Your answer:':'Твой ответ:','Correct answer:':'Правильно:',
  '— (no answer)':'— (нет ответа)','Check with the list or send it to Claude':'Проверь по списку или пришли Claude',
  'Tap the words in order':'Нажимайте на слова по порядку','Choose …':'Выбрать …','Answer':'Ответ','Listening':'Аудирование',
  'Unlimited plays':'Слушать можно сколько угодно','Speech synthesis is not available in this browser':'Синтез речи недоступен в этом браузере',
  'Pick a gap (red frame), then a word. Tap a filled gap again to clear it.':'Выберите пропуск (красная рамка), затем слово. Нажмите на заполненный пропуск ещё раз, чтобы очистить.',
  'Unfinished attempt':'Есть незаконченная попытка','Unfinished mix':'Есть незаконченный микс','Textbook':'Учебник','Goal:':'Цель:',
- 'Flashcards':'Карточки','Back':'Назад','✕ Don’t know':'✕ Не знаю','✓ Know':'✓ Знаю','Tap the card to flip':'Нажми на карточку, чтобы перевернуть',
+ 'Flashcards':'Карточки','Type the answer (German with article)':'Вводить ответ (по-немецки, с артиклем)','Back':'Назад','✕ Don’t know':'✕ Не знаю','✓ Know':'✓ Знаю','Tap the card to flip':'Нажми на карточку, чтобы перевернуть',
  'Repeat the ones I didn’t know':'Повторить незнакомые','Whole deck again':'Всю колоду заново','All lesson words':'Все слова уроков',
  'Hard words (“don’t know”)':'Трудные слова («не знаю»)','Hard words':'Трудные слова','No words in this deck':'В этой колоде нет слов',
  'Copied — paste it into the Claude chat':'Скопировано — вставь в чат с Claude','Copied — paste it into the chat':'Скопировано — вставь в чат',
@@ -29,7 +29,7 @@ const EXACT={
  '5. Accusative (Akkusativ)':'5. Akkusativ','6. Possessives (mein, dein, sein, ihr …) and family':'6. Притяжательные (mein, dein, sein, ihr …) и семья',
  '7. Plural':'7. Множественное число (Plural)','8. Numbers, prices, age':'8. Числа, цены, возраст','9. Time, days of the week, am / um / im':'9. Время, дни недели, am / um / im',
  '10. Introductions, du / Sie, forms':'10. Знакомство, du / Sie, анкета','11. Vocabulary: food, flat, office':'11. Лексика: еда, квартира, офис',
- '12. Separable and inseparable verbs':'12. Глаголы с отделяемыми и неотделяемыми приставками',
+ '13. Reading & listening practice':'13. Чтение и аудирование','Train the Lesen and Hören parts of the Abschlusstest: short texts, announcements, messages.':'Тренировка частей Lesen и Hören итогового теста: короткие тексты, объявления, сообщения.','12. Separable and inseparable verbs':'12. Глаголы с отделяемыми и неотделяемыми приставками',
  // тесты
  'Moodle training test':'Тренировка из Moodle','Practice test A':'Вариант A','Practice test B':'Вариант B','Practice test C':'Вариант C',
  // колоды
@@ -102,10 +102,10 @@ function toggle(){
  const b=document.createElement('div');b.className='langsw';
  b.innerHTML=`<button data-l="en" class="${lang==='en'?'on':''}">EN</button><button data-l="ru" class="${lang==='ru'?'on':''}">RU</button>`;
  b.querySelectorAll('button').forEach(x=>x.onclick=()=>{try{localStorage.setItem('zt-lang',x.dataset.l)}catch(e){};location.reload()});
- document.body.appendChild(b);
+ document.body.appendChild(b);document.body.classList.add('has-langsw');
  document.documentElement.lang=lang==='ru'?'ru':'en';
 }
-const st=document.createElement('style');st.textContent='.langsw{position:fixed;bottom:16px;right:14px;z-index:8;display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--paper);box-shadow:0 6px 18px -12px rgba(0,0,0,.4)}.langsw button{min-height:34px;min-width:42px;border:0;background:transparent;color:var(--ink);font:700 13px Archivo,sans-serif;cursor:pointer}.langsw button.on{background:var(--ink);color:var(--paper)}';
+const st=document.createElement('style');st.textContent='.langsw{position:absolute;top:18px;right:max(4vw,14px);z-index:8;display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--paper);box-shadow:0 6px 18px -12px rgba(0,0,0,.4)}.has-langsw .wrap{padding-top:64px}.langsw button{min-height:34px;min-width:42px;border:0;background:transparent;color:var(--ink);font:700 13px Archivo,sans-serif;cursor:pointer}.langsw button.on{background:var(--ink);color:var(--paper)}';
 document.head.appendChild(st);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{toggle();howto();subtitle();walk(document.body);start()});else{toggle();howto();subtitle();walk(document.body);start()}
 // toast тоже переводится через observer (он в body)
