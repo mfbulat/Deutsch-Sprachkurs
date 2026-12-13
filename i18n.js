@@ -30,6 +30,7 @@ const EXACT={
  '5. Accusative (Akkusativ)':'5. Akkusativ','6. Possessives (mein, dein, sein, ihr …) and family':'6. Притяжательные (mein, dein, sein, ihr …) и семья',
  '7. Plural':'7. Множественное число (Plural)','8. Numbers, prices, age':'8. Числа, цены, возраст','9. Time, days of the week, am / um / im':'9. Время, дни недели, am / um / im',
  '10. Introductions, du / Sie, forms':'10. Знакомство, du / Sie, анкета','11. Vocabulary: food, flat, office':'11. Лексика: еда, квартира, офис',
+ '14. Perfekt with haben':'14. Perfekt с haben','Talk about the past: Ich habe gestern gearbeitet. Form the Partizip II of regular, irregular, separable and -ieren verbs.':'Рассказывать о прошлом: Ich habe gestern gearbeitet. Образовывать Partizip II правильных, неправильных, отделяемых глаголов и глаголов на -ieren.','15. Perfekt with sein':'15. Perfekt с sein','Choose haben or sein: Ich bin nach Hamburg gefahren, but Ich habe ein Buch gelesen.':'Выбирать haben или sein: Ich bin nach Hamburg gefahren, но Ich habe ein Buch gelesen.','Perfekt: haben verbs (lesson 11)':'Perfekt: глаголы с haben (урок 11)','Perfekt: sein verbs (lesson 12)':'Perfekt: глаголы с sein (урок 12)',
  '13. Reading & listening practice':'13. Чтение и аудирование','Train the Lesen and Hören parts of the Abschlusstest: short texts, announcements, messages.':'Тренировка частей Lesen и Hören итогового теста: короткие тексты, объявления, сообщения.','12. Separable and inseparable verbs':'12. Глаголы с отделяемыми и неотделяемыми приставками',
  // тесты
  'Moodle training test':'Тренировка из Moodle','Practice test A':'Вариант A','Practice test B':'Вариант B','Practice test C':'Вариант C',
@@ -100,7 +101,7 @@ const HOWTO_RU=`<h2>Как пользоваться</h2>
  <p><b>Пробные тесты</b>. Экзамен: 60 минут, случайный порядок, назад нельзя, аудио максимум 2 раза. Учебный режим: проверка и объяснение сразу.</p>
  <p class="note">Аудио озвучивает синтезатор речи браузера. Кнопки ä ö ü ß под полями ввода вставляют буквы. На компьютере: клавиши 1–4 выбирают вариант, Enter — проверить / дальше.</p>`;
 function howto(){if(lang!=='ru')return;document.querySelectorAll('section.paper').forEach(s=>{const h=s.querySelector('h2');if(h&&h.textContent.trim()==='How to use')s.innerHTML=HOWTO_RU})}
-function subtitle(){if(lang!=='ru')return;const p=document.querySelector('#app > p.sub');if(p&&/^Deutsch-Sprachkurs 1 · Momente A1/.test(p.textContent))p.textContent='Deutsch-Sprachkurs 1 · Momente A1, уроки 1–10. Итоговый тест (Abschlusstest): понедельник 25.01 — грамматика, аудирование, чтение, письмо.'}
+function subtitle(){if(lang!=='ru')return;const p=document.querySelector('#app > p.sub');if(p&&/^Deutsch-Sprachkurs 1 · Momente A1/.test(p.textContent))p.textContent='Deutsch-Sprachkurs 1 · Momente A1, уроки 1–12. Итоговый тест (Abschlusstest): понедельник 25.01 — грамматика, аудирование, чтение, письмо.'}
 const obs=new MutationObserver(()=>{obs.disconnect();howto();subtitle();walk(document.body);start()});
 function start(){obs.observe(document.body,{childList:true,subtree:true,characterData:true})}
 // переключатель
