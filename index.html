@@ -144,6 +144,12 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-vis
 .opt.good,.tfb button.good,select.good,.gap.good,input.good{border-color:var(--ok)!important;box-shadow:inset 0 0 0 1px var(--ok);background:var(--okbg)!important;color:var(--ink)!important;opacity:1}
 .opt.badopt,.tfb button.badopt,select.badopt,.gap.badopt,input.badopt{border-color:var(--bad)!important;box-shadow:inset 0 0 0 1px var(--bad);background:var(--badbg)!important;color:var(--ink)!important;opacity:1}
 .opt input:disabled{opacity:1}
+input.badopt,select.badopt,.gap.badopt{text-decoration:line-through;text-decoration-color:var(--bad)}
+input.good,input.badopt{-webkit-text-fill-color:var(--ink)}
+.fixw{display:inline-block;margin:2px 6px 2px 0;padding:3px 9px;border-radius:7px;background:var(--okbg);color:var(--ok);border:1.5px solid var(--ok);font-weight:700;vertical-align:middle}
+.fixw::before{content:'✓ ';font-weight:700}
+.fixok{color:var(--ok);text-decoration:underline}
+#sa+.fixw{display:block;width:max-content;max-width:100%;margin:8px 0 0}
 @media(hover:none){.kbd{display:none}}
 .gobar{position:sticky;bottom:0;z-index:4;background:var(--bg);padding:12px 0 calc(12px + env(safe-area-inset-bottom));margin-top:10px;border-top:1px solid var(--line)}
 .deck .prog{max-width:none;height:4px;margin-top:10px}
@@ -470,10 +476,11 @@ function markBody(q,qi){
  if(q.t==='tf')b.querySelectorAll('.opt').forEach(l=>{const v=l.querySelector('input').dataset.v==='true';if(v===q.a)l.classList.add('good');else if(v===a)l.classList.add('badopt')});
  const rows=q.t==='read'?q.rows:(q.t==='listen'&&q.rows);
  if(rows)b.querySelectorAll('.tfb').forEach(g=>{const r=rows[+g.dataset.k];g.querySelectorAll('button').forEach(x=>{const v=x.dataset.v==='1';if(v===r[1])x.classList.add('good');else if(x.classList.contains('on'))x.classList.add('badopt')})});
- if(q.t==='sel')b.querySelectorAll('select').forEach(s=>s.classList.add(s.value===q.rows[+s.dataset.k][1]?'good':'badopt'));
- if(q.t==='gap')b.querySelectorAll('.gap').forEach(g=>{const k=+g.dataset.k;g.classList.add(a&&a[k]===q.a[k]?'good':'badopt')});
- if(q.t==='multi')document.querySelectorAll('.prompt input').forEach(i=>{const k=+i.dataset.k;i.classList.add(q.a[k].map(norm).includes(norm(i.value))?'good':'badopt')});
- if(q.t==='fill'||q.t==='short'){const i=document.getElementById('sa');if(i)i.classList.add(grade(q,a)>=1?'good':'badopt')}
+ const fix=(el,ok,right)=>{el.classList.add(ok?'good':'badopt');if(!ok){const s=document.createElement('span');s.className='fixw';s.textContent=right;el.after(s)}};
+ if(q.t==='sel')b.querySelectorAll('select').forEach(s=>{const r=q.rows[+s.dataset.k][1],ok=s.value===r;s.classList.add(ok?'good':'badopt');const bl=s.closest('.mrow')&&s.closest('.mrow').querySelector('span b');if(bl){bl.className=ok?'fixok':'fixw';bl.textContent=ok?s.value:r}});
+ if(q.t==='gap')b.querySelectorAll('.gap').forEach(g=>{const k=+g.dataset.k;fix(g,a&&a[k]===q.a[k],q.a[k])});
+ if(q.t==='multi')document.querySelectorAll('.prompt input').forEach(i=>{const k=+i.dataset.k;fix(i,q.a[k].map(norm).includes(norm(i.value)),q.a[k][0])});
+ if(q.t==='fill'||q.t==='short'){const i=document.getElementById('sa');if(i)fix(i,grade(q,a)>=1,q.show||q.a[0])}
 }
 /* ---------- ответы и разбор ---------- */
 function ansText(q,a){
@@ -510,8 +517,8 @@ function fbHTML(q,qi){
  const t=g===null?'Check with the list or send it to Claude':g>=1?'Correct':g>0?`Partly: ${Math.round(g*100)}%`:'Wrong';
  const script=q.t==='listen'?`<div class="script"><b>Transcript:</b>${q.lines.map(l=>`<p>${q.lines.length>1?`<b>${esc(l[0])}:</b> `:''}${esc(l[1])}</p>`).join('')}</div>`:'';
  if(q.t==='essay')return `<div class="fb p"><b class="t">${t}</b><div>Checklist:</div><ul>${q.check.map(c=>`<li>${esc(c)}</li>`).join('')}</ul><div>Model answer: <i>${esc(q.model)}</i></div></div>`;
- return `<div class="fb ${c}"><b class="t">${t}</b><div>Your answer: <span class="ans">${esc(ansText(q,a))}</span></div>
- <div>Correct answer: <span class="ans">${esc(rightText(q))}</span></div>${script}<p>${q.ex||''}</p></div>`;
+ return `<div class="fb ${c}"><b class="t">${t}</b>${['multi','sel','gap','fill','short'].includes(q.t)?'':`<div>Your answer: <span class="ans">${esc(ansText(q,a))}</span></div>
+ <div>Correct answer: <span class="ans">${esc(rightText(q))}</span></div>`}${script}<p>${q.ex||''}</p></div>`;
 }
 function askText(q,qi){const ru=window.ZT_LANG&&ZT_LANG()==='ru';return `${ru?'Вопрос из тренажёра':'Question from the trainer'} (${T.title}):\n${q.q||''}${q.grid?'\n'+q.grid:''}${q.text?'\n'+(ru?'Текст: ':'Text: ')+q.text:''}\n${ru?'Мой ответ: ':'My answer: '}${ansText(q,S.ans[qi])}\n${ru?'Объясни, пожалуйста: ':'Please explain: '}`}
 
