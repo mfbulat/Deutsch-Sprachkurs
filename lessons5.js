@@ -124,6 +124,22 @@ items:[
 ]});
 
 window.VOCAB=window.VOCAB||[];
+window.VOCAB.unshift({id:'core', core:1, t:'★ Core verbs: separable / inseparable', w:[
+ ['anrufen','trennbar · er ruft … an · hat angerufen','звонить','to call'],
+ ['ankommen','trennbar · er kommt … an · ist angekommen','прибывать','to arrive'],
+ ['abholen','trennbar · er holt … ab · hat abgeholt','забирать, встречать','to pick up'],
+ ['bezahlen','nicht trennbar · er bezahlt · hat bezahlt','платить','to pay'],
+ ['fernsehen','trennbar · er sieht fern · hat ferngesehen','смотреть телевизор','to watch TV'],
+ ['aufstehen','trennbar · er steht … auf · ist aufgestanden','вставать','to get up'],
+ ['einladen','trennbar · er lädt … ein · hat eingeladen','приглашать','to invite'],
+ ['empfehlen','nicht trennbar · er empfiehlt · hat empfohlen','советовать, рекомендовать','to recommend'],
+ ['vergessen','nicht trennbar · er vergisst · hat vergessen','забывать','to forget'],
+ ['ankreuzen','trennbar · er kreuzt … an · hat angekreuzt','отмечать крестиком','to tick, mark with a cross'],
+ ['vorlesen','trennbar · er liest … vor · hat vorgelesen','читать вслух','to read aloud'],
+ ['zumachen','trennbar · er macht … zu · hat zugemacht','закрывать','to close'],
+ ['erklären','nicht trennbar · er erklärt · hat erklärt','объяснять','to explain'],
+ ['zurückkommen','trennbar · er kommt … zurück · ist zurückgekommen','возвращаться','to come back']
+]});
 window.VOCAB.push(
 {id:'v18', t:'Perfekt: haben verbs (lesson 11)', w:[
  ['machen','hat gemacht','делать','to do, make'],['kaufen','hat gekauft','покупать','to buy'],['kochen','hat gekocht','готовить','to cook'],['hören','hat gehört','слушать','to listen'],

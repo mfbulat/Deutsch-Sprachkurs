@@ -149,6 +149,7 @@ input.good,input.badopt{-webkit-text-fill-color:var(--ink)}
 .fixw{display:inline-block;margin:2px 6px 2px 0;padding:3px 9px;border-radius:7px;background:var(--okbg);color:var(--ok);border:1.5px solid var(--ok);font-weight:700;vertical-align:middle}
 .fixw::before{content:'✓ ';font-weight:700}
 .vrow{margin:0 0 12px;padding:10px 12px;border-left:3px solid var(--red);background:var(--chip);border-radius:0 8px 8px 0}.vrow .vex{display:block;margin-top:4px}
+.deck.core{border:2px solid var(--red)}.deck.core b{color:var(--red)}
 .fixok{color:var(--ok);text-decoration:underline}
 #sa+.fixw{display:block;width:max-content;max-width:100%;margin:8px 0 0}
 @media(hover:none){.kbd{display:none}}
@@ -251,7 +252,7 @@ function deckCards(){
  const st=fcStore.get(),all=uniq(VOCAB.flatMap(d=>d.w)),known=w=>(st[vk(w)]||0)>0,hard=all.filter(w=>(st[vk(w)]||0)<0);
  const main=VOCAB.filter(d=>!d.extra),ex=VOCAB.filter(d=>d.extra);
  const one=(id,t,ws,c)=>{const k=ws.filter(known).length;return `<button class="deck ${c||''}" data-deck="${id}"><b>${esc(t)}</b><span>${ws.length} words · known ${k}</span><div class="prog"><i style="width:${ws.length?Math.round(k/ws.length*100):0}%"></i></div></button>`};
- return one('ALL','All lesson words',uniq(main.flatMap(d=>d.w)))+(hard.length?one('HARD','Hard words (“don’t know”)',hard,'hard'):'')+main.map(d=>one(d.id,d.t,d.w)).join('')+ex.map(d=>one(d.id,d.t+' ★',d.w)).join('');
+ return one('ALL','All lesson words',uniq(main.flatMap(d=>d.w)))+(hard.length?one('HARD','Hard words (“don’t know”)',hard,'hard'):'')+main.map(d=>one(d.id,d.t,d.w,d.core?'core':'')).join('')+ex.map(d=>one(d.id,d.t+' ★',d.w)).join('');
 }
 const uniq=ws=>[...new Map(ws.map(w=>[vk(w),w])).values()];
 function deckWords(id){const st=fcStore.get();if(id==='ALL')return uniq(VOCAB.filter(d=>!d.extra).flatMap(d=>d.w));if(id==='HARD')return uniq(VOCAB.flatMap(d=>d.w).filter(w=>(st[vk(w)]||0)<0));if(id==='HARD')return VOCAB.flatMap(d=>d.w).filter(w=>(st[vk(w)]||0)<0);return (VOCAB.find(d=>d.id===id)||{w:[]}).w}
