@@ -111,7 +111,7 @@ items:[
  {t:'mc',q:'___ ist das? – Das ist mein Bruder.',o:['Wer','Was','Wo','Wie'],a:0,ex:'О человеке — <b>Wer</b>? О предмете — Was?'},
  {t:'mc',q:'„Hast du keinen Hunger?“ – „___, ich habe großen Hunger.“',o:['Doch','Ja','Nein','Kein'],a:0,ex:'Вопрос с отрицанием (kein/nicht) + положительный ответ → <b>doch</b>.'},
  {t:'mc',q:'Was ist richtig?',o:['Am Abend lese ich ein Buch.','Am Abend ich lese ein Buch.','Am Abend lese ein Buch ich.','Ich am Abend lese ein Buch.'],a:0,ex:'Am Abend (1) — lese (2) — ich.'},
- {t:'tf',q:'Ist der Satz richtig?\nMorgen ich habe keine Zeit.',a:false,ex:'Инверсия: <b>Morgen habe ich</b> keine Zeit.'}
+ {t:'tf',q:'Ist der Satz richtig?\nMorgen ich habe keine Zeit.',a:false,say:'Morgen habe ich keine Zeit.',ex:'Инверсия: <b>Morgen habe ich</b> keine Zeit.'}
 ]},
 
 {id:'L4', title:'4. Articles: der / die / das, ein / kein, nicht', goal:'Guess the gender from clues; choose ein/kein and nicht/kein correctly.',
@@ -219,15 +219,15 @@ theory:`
 <tr><td><b>-s</b></td><td>иностранные, часто на гласную</td><td>das Foto → Foto<b>s</b>, das Auto → Auto<b>s</b>, das Handy → Handy<b>s</b>, das Büro → Büro<b>s</b></td></tr></table>
 <div class="tip">В словаре форма пишется так: <i>der Tisch, -e</i> · <i>das Buch, ¨-er</i>. Учи слово сразу в трёх формах: <b>der Tisch – die Tische</b>.</div>`,
 items:[
- {t:'multi',q:'der Tisch → die ___ · die Lampe → die ___ · das Handy → die ___ · der Lehrer → die ___',a:[['tische'],['lampen'],['handys'],['lehrer']],ex:'Tische, Lampen, Handys, Lehrer (без изменений).'},
- {t:'multi',q:'das Haus → die ___ · die Freundin → die ___ · der Vater → die ___ · das Büro → die ___',a:[['häuser'],['freundinnen'],['väter'],['büros']],ex:'Häuser, Freundinnen (nn!), Väter, Büros.'},
+ {t:'multi',q:'der Tisch → die ___ · die Lampe → die ___ · das Handy → die ___ · der Lehrer → die ___',a:[['tische'],['lampen'],['handys'],['lehrer']],show:['Tische','Lampen','Handys','Lehrer'],ex:'Tische, Lampen, Handys, Lehrer (без изменений).'},
+ {t:'multi',q:'das Haus → die ___ · die Freundin → die ___ · der Vater → die ___ · das Büro → die ___',a:[['häuser'],['freundinnen'],['väter'],['büros']],show:['Häuser','Freundinnen','Väter','Büros'],ex:'Häuser, Freundinnen (nn!), Väter, Büros.'},
  {t:'mc',q:'Ich habe zwei ___. (die Schwester)',o:['Schwestern','Schwesters','Schwester','Schwesteren'],a:0,ex:'die-слово → -n: Schwestern.'},
  {t:'mc',q:'Wir haben drei ___. (das Kind)',o:['Kinder','Kinds','Kinden','Kindes'],a:0,ex:'das Kind → Kinder.'},
  {t:'mc',q:'Heute habe ich viele ___. (der Termin)',o:['Termine','Terminen','Termins','Termin'],a:0,ex:'der Termin → Termine.'},
  {t:'mc',q:'___ Bücher sind neu.',o:['Die','Der','Das','Den'],a:0,ex:'Мн. ч. → всегда <b>die</b>.'},
  {t:'mc',q:'Ich habe keine ___. (der Stift)',o:['Stifte','Stiften','Stifts','Stift'],a:0,ex:'der Stift → Stifte.'},
  {t:'sel',q:'Welche Pluralendung?',rows:[['die Wohnung','-en'],['das Auto','-s'],['das Zimmer','— (без изменений)'],['der Tag','-e']],c:['-e','-en','-s','— (без изменений)'],ex:'Wohnungen, Autos, Zimmer, Tage.'},
- {t:'fill',q:'Wie viele ___ hast du? (die Tasche)',a:['taschen'],ex:'die Tasche → Taschen.'}
+ {t:'fill',q:'Wie viele ___ hast du? (die Tasche)',a:['taschen'],show:'Taschen',ex:'die Tasche → Taschen.'}
 ]},
 
 {id:'L8', title:'8. Numbers, prices, age', goal:'Read and write numbers, years and prices without mistakes.',

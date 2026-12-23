@@ -14,7 +14,7 @@ const fix=c=>c==='— (без изменений)'?'— (no change)':c;
   const k=t.id+':'+i;
   if(XT.hint[k])q.hint=XT.hint[k];
   if(XT.check[k])q.check=XT.check[k];
-  if(XT.opts[k])q.o=XT.opts[k];
+  if(XT.opts[k]){q.o=XT.opts[k];q.optsTranslated=true} // these options are English, not German: never read them aloud
   if(q.c&&q.c.includes('— (без изменений)')){q.c=q.c.map(fix);q.rows=q.rows.map(r=>[r[0],fix(r[1])])}
  });
 });

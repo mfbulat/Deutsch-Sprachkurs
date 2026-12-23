@@ -60,6 +60,6 @@ items:[
  {t:'mc',q:'Sie sind im Zug und müssen in Salzburg den Zug wechseln. Sie …',o:['steigen in Salzburg um.','steigen in Salzburg ein.','steigen in Salzburg aus.','kommen in Salzburg zurück.'],a:0,ex:'umsteigen = пересаживаться. einsteigen — садиться, aussteigen — выходить.'},
  {t:'gap',q:'Mein Tag. Ergänzen Sie die Vorsilben.',parts:['Ich stehe um 6 Uhr ',', dann fahre ich mit dem Bus zur Uni. An der Haltestelle „Universität“ steige ich ','. Am Abend kaufe ich im Supermarkt ','. Um 21 Uhr rufe ich meine Mutter ','.'],bank:['auf','aus','ein','an','be','ver','zer'],a:['auf','aus','ein','an'],
   ex:'aufstehen, aussteigen, einkaufen, anrufen. be-, ver-, zer- никогда не отделяются, поэтому в конце предложения не стоят.'},
- {t:'tf',q:'Ist der Satz richtig?\nIch anrufe dich heute Abend.',a:false,ex:'Правильно: Ich rufe dich heute Abend an.'},
+ {t:'tf',q:'Ist der Satz richtig?\nIch anrufe dich heute Abend.',a:false,say:'Ich rufe dich heute Abend an.',ex:'Правильно: Ich rufe dich heute Abend an.'},
  {t:'tf',q:'Ist der Satz richtig?\nDu bezahlst die Rechnung.',a:true,ex:'be- не отделяется — всё верно.'}
 ]});

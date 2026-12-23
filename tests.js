@@ -207,7 +207,7 @@ window.TESTS = [
  {
   "id": "A",
   "title": "Practice test A",
-  "sub": "Same format as the real Zwischentest",
+  "sub": "Grammar, words, listening, reading, writing",
   "items": [
    {
     "t": "mc",
@@ -691,6 +691,7 @@ window.TESTS = [
    {
     "t": "multi",
     "q": "Wie heißt der Plural? das Kind → die ___ · die Frau → die ___ · das Foto → die ___ · der Stuhl → die ___",
+    "show": ["Kinder", "Frauen", "Fotos", "Stühle"],
     "a": [
      [
       "kinder",
@@ -1049,7 +1050,7 @@ window.TESTS = [
  {
   "id": "B",
   "title": "Practice test B",
-  "sub": "Same format as the real Zwischentest",
+  "sub": "Grammar, words, listening, reading, writing",
   "items": [
    {
     "t": "mc",
@@ -1506,6 +1507,7 @@ window.TESTS = [
    {
     "t": "multi",
     "q": "Wie heißt der Plural? das Buch → die ___ · der Apfel → die ___ · die Tomate → die ___ · das Auto → die ___",
+    "show": ["Bücher", "Äpfel", "Tomaten", "Autos"],
     "a": [
      [
       "bücher",
@@ -1865,7 +1867,7 @@ window.TESTS = [
  {
   "id": "C",
   "title": "Practice test C",
-  "sub": "Zwischentest format, a bit harder",
+  "sub": "The same parts, a bit harder",
   "items": [
    {
     "t": "mc",
@@ -2313,6 +2315,7 @@ window.TESTS = [
    {
     "t": "multi",
     "q": "Wie heißt der Plural? der Stuhl → die ___ · das Zimmer → die ___ · die Wohnung → die ___ · der Computer → die ___",
+    "show": ["Stühle", "Zimmer", "Wohnungen", "Computer"],
     "a": [
      [
       "stühle",

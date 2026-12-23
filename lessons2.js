@@ -16,7 +16,7 @@ L1:[
  {t:'fill',q:'Wie ___ er das Buch? (finden)',a:['findet'],ex:'Основа на -d → er find<b>e</b>t.'},
  {t:'sel',q:'sein oder haben?',rows:[['Peter ___ Lehrer.','ist'],['Wir ___ keine Zeit.','haben'],['___ du Hunger?','hast'],['Ihr ___ aus Polen.','seid']],c:['ist','hast','haben','seid','sind'],ex:'Profession, происхождение → sein; иметь (Zeit, Hunger) → haben.'},
  {t:'tf',q:'Ist alles richtig?\nDu isst. Er nimmt. Ihr lest.',a:true,ex:'Да: du isst, er nimmt, ihr lest (у ihr без смены гласной).'},
- {t:'tf',q:'Ist alles richtig?\nDu arbeitst. Er findet.',a:false,ex:'Нужно du arbeit<b>est</b> (основа на -t). Er findet — верно.'}
+ {t:'tf',q:'Ist alles richtig?\nDu arbeitst. Er findet.',a:false,say:'Du arbeitest. Er findet.',ex:'Нужно du arbeit<b>est</b> (основа на -t). Er findet — верно.'}
 ],
 L2:[
  {t:'fill',q:'Was ___ du heute machen? (möchten)',a:['möchtest'],ex:'du → möcht<b>est</b>.'},
@@ -30,7 +30,7 @@ L2:[
  {t:'mc',q:'Was ist richtig?',o:['Ich kann heute nicht arbeiten.','Ich kann nicht arbeiten heute.','Ich heute kann nicht arbeiten.','Heute ich kann nicht arbeiten.'],a:0,ex:'Инфинитив (arbeiten) — в самом конце.'},
  {t:'mc',q:'„Magst du Katzen?“ – „___“',o:['Ja, ich mag Katzen.','Ja, ich möchte Katzen.','Ja, ich mögen Katzen.','Ja, ich kann Katzen.'],a:0,ex:'Вопрос с mögen → ответ с mag.'},
  {t:'mc',q:'Ich ___ nicht gern.',o:['tanze','tanzen','tanzt','mag tanzen'],a:0,ex:'«не люблю делать» → глагол + nicht gern: Ich tanze nicht gern.'},
- {t:'tf',q:'Ist der Satz richtig?\nEr kannt gut Deutsch.',a:false,ex:'er <b>kann</b> — без -t.'}
+ {t:'tf',q:'Ist der Satz richtig?\nEr kannt gut Deutsch.',a:false,say:'Er kann gut Deutsch.',ex:'er <b>kann</b> — без -t.'}
 ],
 L3:[
  {t:'order',q:'Ordnen Sie den Satz.',w:['Mein Bruder','in Wien','wohnt','.'],a:['mein bruder wohnt in wien','in wien wohnt mein bruder'],show:'Mein Bruder wohnt in Wien.',ex:'Подлежащее — глагол — остальное.'},
@@ -45,7 +45,7 @@ L3:[
  {t:'mc',q:'___ Kinder hast du? – Zwei.',o:['Wie viele','Wer','Was','Wo'],a:0,ex:'Сколько штук → Wie viele.'},
  {t:'mc',q:'„Sprichst du kein Englisch?“ – „___, ich spreche Englisch.“',o:['Doch','Ja','Nein','Nicht'],a:0,ex:'Вопрос с kein + положительный ответ → doch.'},
  {t:'mc',q:'„Wohnst du in Graz?“ – „___, ich wohne in Klagenfurt.“',o:['Nein','Doch','Ja','Kein'],a:0,ex:'Обычный вопрос, ответ отрицательный → nein.'},
- {t:'tf',q:'„Wo wohnst du?“ ist eine Ja/Nein-Frage.',a:false,ex:'Это W-вопрос (начинается с Wo). Ja/Nein-Frage начинается с глагола: Wohnst du …?'}
+ {t:'tf',q:'„Wo wohnst du?“ ist eine Ja/Nein-Frage.',a:false,say:'Wohnst du in Graz?',ex:'Это W-вопрос (начинается с Wo). Ja/Nein-Frage начинается с глагола: Wohnst du …?'}
 ],
 L4:[
  {t:'sel',q:'der, die oder das?',rows:[['Freundin','die'],['Fenster','das'],['Sommer','der'],['Zentrum','das'],['Rechnung','die'],['Brötchen','das']],c:['der','die','das'],ex:'-in, -ung → die; -um, -chen → das; времена года → der; das Fenster — запомнить.'},
@@ -91,16 +91,16 @@ L6:[
  {t:'mc',q:'Ich habe keine Frau. Ich bin ___.',o:['ledig','verheiratet','Eltern','Kinder'],a:0,ex:'ledig — не женат.'}
 ],
 L7:[
- {t:'multi',q:'der Apfel → die ___ · die Banane → die ___ · das Brötchen → die ___ · der Saft → die ___',a:[['äpfel'],['bananen'],['brötchen'],['säfte']],ex:'Äpfel (умлаут), Bananen, Brötchen (-chen без изменений), Säfte.'},
- {t:'multi',q:'das Zimmer → die ___ · die Küche → die ___ · der Schrank → die ___ · das Bett → die ___',a:[['zimmer'],['küchen'],['schränke'],['betten']],ex:'Zimmer, Küchen, Schränke, Betten.'},
+ {t:'multi',q:'der Apfel → die ___ · die Banane → die ___ · das Brötchen → die ___ · der Saft → die ___',a:[['äpfel'],['bananen'],['brötchen'],['säfte']],show:['Äpfel','Bananen','Brötchen','Säfte'],ex:'Äpfel (умлаут), Bananen, Brötchen (-chen без изменений), Säfte.'},
+ {t:'multi',q:'das Zimmer → die ___ · die Küche → die ___ · der Schrank → die ___ · das Bett → die ___',a:[['zimmer'],['küchen'],['schränke'],['betten']],show:['Zimmer','Küchen','Schränke','Betten'],ex:'Zimmer, Küchen, Schränke, Betten.'},
  {t:'mc',q:'Wien und Graz sind zwei ___. (die Stadt)',o:['Städte','Stadten','Stadts','Stadt'],a:0,ex:'die Stadt → die Städte (исключение для die-слова).'},
  {t:'mc',q:'Ein Jahr hat zwölf ___. (der Monat)',o:['Monate','Monaten','Monats','Mönate'],a:0,ex:'der Monat → die Monat<b>e</b>.'},
  {t:'mc',q:'Ich habe viele ___. (das Foto)',o:['Fotos','Fote','Foten','Fotoen'],a:0,ex:'das Foto → Fotos.'},
  {t:'mc',q:'Der Kurs dauert zwölf ___. (die Woche)',o:['Wochen','Woche','Wochs','Wöchen'],a:0,ex:'die Woche → Wochen.'},
  {t:'mc',q:'___ Kinder spielen.',o:['Die','Das','Der','Den'],a:0,ex:'Мн. ч. → die.'},
  {t:'sel',q:'Welche Pluralendung?',rows:[['die Zeitung','-en'],['das Kino','-s'],['der Lehrer','— (без изменений)'],['der Tisch','-e'],['die Tasche','-n']],c:['-e','-n','-en','-s','— (без изменений)'],ex:'Zeitungen, Kinos, Lehrer, Tische, Taschen.'},
- {t:'fill',q:'Ich habe zwei ___. (der Bruder)',a:['brüder'],ex:'der Bruder → die Brüder.'},
- {t:'tf',q:'„die Kinds“ ist richtig.',a:false,ex:'Правильно: die Kinder.'}
+ {t:'fill',q:'Ich habe zwei ___. (der Bruder)',a:['brüder'],show:'Brüder',ex:'der Bruder → die Brüder.'},
+ {t:'tf',q:'„die Kinds“ ist richtig.',a:false,say:'die Kinder',ex:'Правильно: die Kinder.'}
 ],
 L8:[
  {t:'mc',q:'13 =',o:['dreizehn','dreißig','dreizig','dreitzehn'],a:0,ex:'13 = dreizehn, 30 = dreißig.'},

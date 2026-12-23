@@ -1,4 +1,4 @@
-// Словарь курса: колоды по темам уроков (Momente A1, L1–9) + слова с карточек Linie 1 (Bildkarten)
+// Словарь курса: колоды по темам уроков (Momente A1) + слова с карточек Linie 1 (Bildkarten)
 // Формат: [немецкий, мн. ч. / формы, русский, English]
 window.VOCAB = [
 {id:'v1', t:'Greetings & introductions', w:[

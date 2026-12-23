@@ -68,7 +68,7 @@ L10:[
  {t:'sel',q:'du oder Sie?',rows:[['Ihr Freund Max','du'],['Ihre Ärztin','Sie'],['ein Kind (8 Jahre)','du'],['Ihr Professor','Sie']],c:['du','Sie'],ex:'Друзья, дети → du. Врач, профессор → Sie.',ex_en:'Friends, children → du. Doctor, professor → Sie.'},
  {t:'mc',q:'Formular: Bulat Miftakhov. Nachname: ___',o:['Miftakhov','Bulat','Bulat Miftakhov','Herr'],a:0,ex:'Nachname / Familienname = фамилия.',ex_en:'Nachname / Familienname = surname.'},
  {t:'mc',q:'„Grüß Gott, Frau Huber!“ – Was antworten Sie?',o:['Grüß Gott! Wie geht es Ihnen?','Servus! Wie geht’s dir?','Tschüss!','Gute Nacht!'],a:0,ex:'Вежливое приветствие → вежливый ответ на Sie.',ex_en:'A polite greeting → a polite answer with Sie.'},
- {t:'fill',q:'die Lehrerin ← der ___',a:['lehrer'],ex:'Мужская форма без -in: der Lehrer.',ex_en:'Masculine form without -in: der Lehrer.'}
+ {t:'fill',q:'die Lehrerin ← der ___',a:['lehrer'],show:'Lehrer',ex:'Мужская форма без -in: der Lehrer.',ex_en:'Masculine form without -in: der Lehrer.'}
 ],
 L11:[
  {t:'sel',q:'der, die oder das? (Geschirr)',rows:[['Teller','der'],['Gabel','die'],['Messer','das'],['Löffel','der'],['Tasse','die'],['Glas','das']],c:['der','die','das'],ex:'der Teller, die Gabel, das Messer, der Löffel, die Tasse, das Glas.',ex_en:'der Teller, die Gabel, das Messer, der Löffel, die Tasse, das Glas.'},
