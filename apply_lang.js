@@ -1,6 +1,6 @@
 // Switches the learning content to English when the interface language is EN
 (function(){
-let lang='en';try{lang=localStorage.getItem('zt-lang')||'en'}catch(e){}
+let lang=window.ZT_LANGUAGE||'en';
 if(lang!=='en')return;
 const EX=window.EN_EX||{},XT=window.EN_EXTRA||{hint:{},check:{},opts:{}},TH=window.EN_THEORY||{};
 const fix=c=>c==='— (без изменений)'?'— (no change)':c;

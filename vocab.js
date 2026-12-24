@@ -241,5 +241,11 @@ window.VOCAB = [
  ['empfehlen','du empfiehlst (не отделяется)','советовать','to recommend'],['erklären','du erklärst (не отделяется)','объяснять','to explain'],['erzählen','du erzählst (не отделяется)','рассказывать','to tell'],
  ['verstehen','du verstehst (не отделяется)','понимать','to understand'],['vergessen','du vergisst (не отделяется)','забывать','to forget'],['verdienen','du verdienst (не отделяется)','зарабатывать','to earn'],
  ['gefallen','es gefällt mir (не отделяется)','нравиться','to please, like'],['entscheiden','du entscheidest (не отделяется)','решать','to decide'],['zerstören','du zerstörst (не отделяется)','разрушать','to destroy']
+]},
+// last: колода стоит после колод из lessons5.js и lessons6.js
+{id:'v21', last:1, t:'Words from the final practice tests', w:[
+ ['das Gleis','die Gleise','путь, платформа (на вокзале)','platform, track'],['gratis','','бесплатно','free (of charge)'],['alle 15 Minuten','','каждые 15 минут','every 15 minutes'],
+ ['der Kindergarten','die Kindergärten','детский сад','kindergarten'],['der Geburtsort','die Geburtsorte','место рождения','place of birth'],
+ ['das Geburtsjahr','die Geburtsjahre','год рождения','year of birth'],['der Eintritt','','вход, плата за вход','admission (fee)']
 ]}
 ];

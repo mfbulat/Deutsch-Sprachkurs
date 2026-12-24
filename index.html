@@ -5,7 +5,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="">
 <title>Deutsch A1</title>
-<script src="palettes.js?v=5"></script>
+<script>
+// Язык: сохранённый выбор; без него — английский, если тренажёром уже пользовались, иначе по языку браузера
+window.ZT_LANGUAGE=(()=>{
+ const byBrowser=/^ru/i.test(navigator.language||'')?'ru':'en';
+ try{
+  let l=localStorage.getItem('zt-lang');
+  if(!l){l=Object.keys(localStorage).some(k=>k.startsWith('zt-'))?'en':byBrowser;localStorage.setItem('zt-lang',l)}
+  return l==='ru'?'ru':'en';
+ }catch(e){return byBrowser}
+})();
+</script>
+<script src="palettes.js?v=7"></script>
 <script>
 // Оформление применяется до первой отрисовки. Все цвета — переменные из palettes.js
 const LOOK={
@@ -46,7 +57,7 @@ svg{display:block;width:22px;height:22px}
 .top .ic:first-child{margin-left:-12px}.top .ic:last-child{margin-right:-12px}
 .icons{display:flex;margin-right:-12px}.top .icons .ic{margin:0}
 .bar{flex:1;height:4px;border-radius:2px;background:var(--soft);margin:0 12px;overflow:hidden}.bar i{display:block;height:100%;background:var(--btn);transition:width .25s}
-.timer{font-variant-numeric:tabular-nums}.timer.low{color:var(--ink);font-weight:600}
+.num{margin-right:12px}.num,.timer{font-variant-numeric:tabular-nums}.timer.low{color:var(--ink);font-weight:600}
 .stage{flex:1;min-height:0;overflow:hidden auto;margin:0 -8px;padding:0 8px;display:flex;flex-direction:column;overscroll-behavior:contain}
 .stage.more{-webkit-mask-image:linear-gradient(#000 calc(100% - 24px),transparent);mask-image:linear-gradient(#000 calc(100% - 24px),transparent)}
 .in{flex:none;margin:auto 0;padding:8px 0;display:flex;flex-direction:column;gap:14px}
@@ -63,7 +74,8 @@ svg{display:block;width:22px;height:22px}
 
 /* вопрос */
 .nw{white-space:nowrap}.sol .nw,.loose .nw{white-space:normal}
-.blank{position:relative;display:inline-block;max-width:100%;border-bottom:2px solid var(--mute);line-height:1.2;white-space:normal}.ghost{visibility:hidden}.word{position:absolute;inset:0;text-align:center}
+/* все варианты лежат в одной клетке невидимо: место ровно по самому широкому, слово внутри не рвётся */
+.blank{display:inline-grid;max-width:100%;border-bottom:2px solid var(--mute);line-height:1.2;white-space:normal;overflow-wrap:normal;text-align:center}.blank>*{grid-area:1/1}.ghost{visibility:hidden}
 .inl{display:inline-block;max-width:100%;min-height:44px;padding:0;border:0;border-radius:0;background:none;color:var(--ink);border-bottom:2px solid var(--mute);font:inherit;font-weight:600;text-align:center;line-height:1.2;letter-spacing:inherit}
 .inl:focus{outline:0;border-color:var(--ink)}
 .good .inl,.inl.good,.area.good{color:var(--ok);-webkit-text-fill-color:var(--ok);opacity:1}
@@ -122,7 +134,7 @@ svg{display:block;width:22px;height:22px}
 .word1{font-size:32px;line-height:1.3;font-weight:600;letter-spacing:-.01em}
 .der{color:var(--der)}.die{color:var(--die)}.das{color:var(--das)}
 .back{position:relative;margin-top:28px;width:100%;min-height:52px;font-size:20px}.back .tip1{position:absolute;inset:0;color:var(--mute);font-size:17px}
-.typed{text-align:center}
+.typed{text-align:center}.typedbox{position:relative}.typedbox p{position:absolute;inset:0;pointer-events:none}.typedbox textarea:not(:last-child){opacity:0}
 
 /* списки, теория, результат */
 .theory{line-height:1.55;overflow-wrap:break-word}
@@ -130,15 +142,19 @@ svg{display:block;width:22px;height:22px}
 .theory p,.theory ul,.theory ol{margin:8px 0}.theory li{margin:4px 0}
 .tbw{overflow-x:auto;margin:12px 0}
 .tb{border-collapse:collapse;width:100%;font-size:16px}.tb th,.tb td{padding:8px 14px 8px 0;text-align:left;vertical-align:top;overflow-wrap:normal}.tb th{color:var(--mute);font-weight:400;font-size:15px}.tb tr+tr>*{border-top:1px solid var(--soft)}
+@media(max-width:480px){.tb,.tb th{font-size:15px}.tb th,.tb td{padding:10px 10px 10px 0}.c2{min-width:96px}.c3{min-width:150px}}
+.tbw.cut{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
 .tip,.err{background:var(--soft);border-radius:14px;padding:12px 16px;margin:14px 0}
 .theory s{color:var(--mute)}
 .vrow{margin:14px 0!important}.vex{color:var(--mute)}
 .score{font-size:56px;line-height:1.1;font-weight:600;letter-spacing:-.02em}
 .rq{position:relative;padding:10px 0;overflow-wrap:anywhere}.rq .ic{position:absolute;top:10px;right:-8px}.rq>summary{list-style:none;cursor:pointer;min-height:44px;padding:9px 36px 9px 0;display:flex;gap:12px;align-items:baseline;border-radius:8px;line-height:1.5}.rq summary::-webkit-details-marker{display:none}
+.rq .sum{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rq:not([open])>summary{padding-right:0}
 .rq .n{flex:none;min-width:24px;color:var(--mute)}
 .sol{overflow-wrap:anywhere}.sol p+p{margin-top:4px}.sol .ok{font-weight:600}
 .rq .body{padding-left:36px;display:flex;flex-direction:column;gap:6px}
 .map{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px;padding:12px 0}.map button,.map span{min-height:44px;display:grid;place-items:center;background:var(--soft);border-radius:12px}
+.map span{background:none;border-radius:0}.map span.cur{box-shadow:none!important;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;color:var(--ink)}
 .map .r{background:var(--okbg);color:var(--ok);font-weight:600}.map .w{background:none;color:var(--mute);text-decoration:line-through}.map .a{font-weight:600}.map .e{color:var(--mute)}.map .cur{box-shadow:0 0 0 2px var(--ink)}
 
 /* оформление */
@@ -160,23 +176,26 @@ dialog .top{position:sticky;top:-16px;background:var(--bg);z-index:1}
 <main id="app"></main>
 <dialog id="dlg"></dialog>
 <div class="toast" id="toast" role="status"></div>
-<script src="tests.js?v=5"></script>
-<script src="lessons.js?v=5"></script>
-<script src="lessons2.js?v=5"></script>
-<script src="lessons3.js?v=5"></script>
-<script src="lessons4.js?v=5"></script>
-<script src="vocab.js?v=5"></script>
-<script src="lessons5.js?v=5"></script>
-<script src="lessons6.js?v=5"></script>
-<script src="en.js?v=5"></script>
-<script src="en_theory.js?v=5"></script>
-<script src="apply_lang.js?v=5"></script>
-<script src="i18n.js?v=5"></script>
-<script src="say.js?v=5"></script>
+<script src="tests.js?v=7"></script>
+<script src="tests2.js?v=7"></script>
+<script src="lessons.js?v=7"></script>
+<script src="lessons2.js?v=7"></script>
+<script src="lessons3.js?v=7"></script>
+<script src="lessons4.js?v=7"></script>
+<script src="vocab.js?v=7"></script>
+<script src="lessons5.js?v=7"></script>
+<script src="lessons6.js?v=7"></script>
+<script src="en.js?v=7"></script>
+<script src="en_theory.js?v=7"></script>
+<script src="apply_lang.js?v=7"></script>
+<script src="i18n.js?v=7"></script>
+<script src="say.js?v=7"></script>
+<script src="progress.js?v=7"></script>
 <script>
 {
 const _=window.ZT_TR,RU=()=>window.ZT_LANG()==='ru';
-const TESTS=window.TESTS||[],LESSONS=window.LESSONS||[],VOCAB=window.VOCAB||[],ALL=TESTS.concat(LESSONS);
+const FINAL=t=>/^F\d/.test(t.id),TESTS=(window.TESTS||[]).filter(FINAL).concat((window.TESTS||[]).filter(t=>!FINAL(t))); // пробные итоговые — первыми
+const LESSONS=window.LESSONS||[],VOCAB=(window.VOCAB||[]).filter(d=>!d.last).concat((window.VOCAB||[]).filter(d=>d.last)),ALL=TESTS.concat(LESSONS),PROG=window.ZT_PROG;
 const EXAM_DAY=new Date(2027,0,25),LIMIT=60*60;
 const app=document.getElementById('app'),dlg=document.getElementById('dlg');
 const $=s=>app.querySelector(s),$$=s=>[...app.querySelectorAll(s)];
@@ -202,15 +221,26 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random
 let toastT=0;
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),1900)}
 function copy(t){if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast(_('Copied — paste it into the Claude chat')),()=>toast(_('Could not copy')));else toast(_('Copy not available'))}
+// Таблицы на телефоне: столбцы с длинным текстом не уже 150px, лишнее прокручивается вбок с тающим краем
+function tables(root){root.querySelectorAll('.tbw').forEach(w=>{
+ const wide=[];[...w.querySelectorAll('tr')].forEach(tr=>[...tr.cells].forEach((c,i)=>{if(c.colSpan<2)wide[i]=Math.max(wide[i]||0,c.textContent.length)}));
+ [...w.querySelectorAll('tr')].forEach(tr=>[...tr.cells].forEach((c,i)=>{if(c.colSpan<2)c.classList.add(wide[i]>30?'c3':wide[i]>12?'c2':'c1')}));
+ w.onscroll=()=>w.classList.toggle('cut',w.scrollWidth-w.scrollLeft-w.clientWidth>4);w.onscroll();
+})}
 const theoryHTML=t=>`<div class="theory">${t.theory.replace(/<table/g,'<div class="tbw"><table').replace(/<\/table>/g,'</table></div>')}</div>`;
 const shortTitle=t=>_(t.title).replace(/^\d+\.\s*/,'');
+const briefTitle=t=>shortTitle(t).replace(/\s*\([^)]*\)/g,'');
 
 // Экран: строка сверху, прокручиваемая середина, кнопки снизу
 function screen(cls,top,middle,dock=''){
- stopClock();hush();F=null;Q=null;app.className=cls;
+ stopClock();hush();F=null;Q=null;live=null;app.className=cls;
  app.innerHTML=`<div class="top">${top}</div><div class="stage"><div class="in">${middle}</div></div><div class="dock">${dock}</div>`;
  const st=$('.stage');st.onscroll=fade;fade();
 }
+// Новый день при открытой вкладке: экраны, где видно «сегодня», рисуются заново (live)
+let live=null,shownDay=PROG.today();
+function dayCheck(){if(PROG.today()===shownDay||dlg.open)return;shownDay=PROG.today();if(live)live()}
+setInterval(dayCheck,20000);['focus','pageshow'].forEach(e=>window.addEventListener(e,dayCheck));document.addEventListener('visibilitychange',dayCheck);
 function fade(){const s=$('.stage');if(s)s.classList.toggle('more',s.scrollHeight-s.scrollTop-s.clientHeight>12)}
 
 /* ---------- панель снизу: меню, теория, подтверждения ---------- */
@@ -316,7 +346,23 @@ function grade(q,a){
 let T=null,S=null; // тест или глава; попытка
 const save=()=>store.set(key(T.id),S);
 const learn=()=>S.mode==='learn';
-function buildMix(ref){return {id:'MIX',title:'Mix of all chapters',items:ref.map(([l,i])=>LESSONS.find(x=>x.id===l).items[i]),ref}}
+const itemAt=(id,i)=>{const t=ALL.find(t=>t.id===id);return t&&t.items[i]};
+const isMistakable=(id,i)=>{const q=itemAt(id,i);return !!q&&q.t!=='essay'};
+// Подборка из разных глав и тестов: ref — [глава, номер] каждого задания
+const pickOf=(id,title,ref,theory)=>({id,title,theory,items:ref.map(r=>itemAt(...r)),ref});
+const buildMix=ref=>pickOf('MIX','Mix of all chapters',ref);
+const TITLES={MIX:'Mix of all chapters','PLAN-ERR':'My mistakes'};
+// Сохранённая попытка или null, если её нет или она не подходит к заданиям
+function tryOf(id){
+ const s=store.get(key(id)),t=ALL.find(t=>t.id===id);
+ if(!PROG.isObj(s)||!Array.isArray(s.order)||!s.order.length||!PROG.isObj(s.ans))return null;
+ if(!t&&!(Array.isArray(s.ref)&&s.ref.every(r=>Array.isArray(r)&&itemAt(...r))))return null;
+ const n=(t?t.items:s.ref).length;if(!s.order.every(k=>Number.isInteger(k)&&k>=0&&k<n))return null;
+ for(const f of ['chk','plays'])if(!PROG.isObj(s[f]))s[f]={};
+ if(!(s.i>=0&&s.i<s.order.length))s.i=0;
+ return s;
+}
+const checked=s=>s.order.filter(k=>s.chk[k]).length;
 function newMix(n){const all=[];LESSONS.forEach(l=>l.items.forEach((_,i)=>all.push([l.id,i])));return buildMix(shuffle(all).slice(0,n))}
 function makePerm(t){const p={};t.items.forEach((q,i)=>{const n=q.t==='gap'?q.bank.length:q.t==='order'?q.w.length:q.o?q.o.length:(q.t==='sel'&&q.c.length>3)?q.c.length:0;if(n)p[i]=shuffle([...Array(n).keys()])});return p}
 const perm=(qi,n)=>(S.perm&&S.perm[qi])||[...Array(n).keys()];
@@ -328,16 +374,24 @@ function start(t,mode){
  save();render();
 }
 function startFresh(t,mode){ // незаконченную попытку не стираем молча
- const s=store.get(key(t.id)),go=()=>start(t.id==='MIX'?newMix(25):t,mode);
+ const s=tryOf(t.id),go=()=>start(t.id==='MIX'?newMix(25):t,mode);
  if(s&&!s.done&&!Object.values(s.ans).every(isEmpty))ask(_('Start over?'),_('The unfinished attempt will be deleted.'),_('Cancel'),_('Start over'),go);else go();
 }
-function open(id){
- S=store.get(key(id));T=id==='MIX'?buildMix(S.ref):ALL.find(t=>t.id===id);
+function openTry(id){
+ S=tryOf(id);if(!S)return home();
+ T=ALL.find(t=>t.id===id);
+ if(!T){const l=LESSONS.find(l=>l.id===S.ref[0][0]);T=id==='PLAN-TOP'?pickOf(id,l.title,S.ref,l.theory):pickOf(id,TITLES[id],S.ref)}
  // подпись «без изменений» зависит от языка: незаконченная попытка могла быть начата на другом
  Object.entries(S.ans).forEach(([i,a])=>{const q=T.items[i];if(q&&q.t==='sel'&&Array.isArray(a)){const none=q.c.find(c=>/^— \(/.test(c));S.ans[i]=a.map(x=>x&&/^— \(/.test(x)?none:x)}});
  render();
 }
-function lastOpen(){let best=null;ALL.map(t=>t.id).concat('MIX').forEach(id=>{const s=store.get(key(id));if(s&&!s.done&&s.order&&(!best||(s.seen||s.start)>(best.s.seen||best.s.start)))best={id,s}});return best}
+// Ответ для копилки ошибок и результата главы
+function record(qi,g){
+ const q=T.items[qi],r=T.ref?T.ref[qi]:[T.id,qi];if(q.t==='essay'||!r)return;
+ PROG.answer(r[0],r[1],g>=1);
+ // задания итоговых тестов называют свои главы в поле ch: «L9,L16»
+ (q.ch?String(q.ch).split(','):[r[0]]).forEach(id=>{if(LESSONS.some(l=>l.id===id))PROG.stat(id,g)});
+}
 
 /* ---------- время экзамена: идёт, только пока экзамен открыт на экране ---------- */
 let tick=0,beatAt=0;
@@ -360,31 +414,109 @@ window.addEventListener('pagehide',()=>{if(tick){if(!document.hidden)count();sav
 
 /* ---------- главная и списки ---------- */
 const daysLeft=()=>{const d=new Date();return Math.round((EXAM_DAY-new Date(d.getFullYear(),d.getMonth(),d.getDate()))/864e5)};
-function suggestion(){
- const lo=lastOpen();
- if(lo){const t=lo.id==='MIX'?{title:'Mix of all chapters'}:ALL.find(t=>t.id===lo.id);
-  return {label:'Continue',title:shortTitle(t),note:_(`question ${lo.s.i+1} of ${lo.s.order.length}`),btn:'Continue',go:()=>open(lo.id)}}
- const res=LESSONS.map(t=>({t,s:store.get(key(t.id))})),next=res.find(r=>!r.s);
- if(next)return {label:'Next chapter',title:shortTitle(next.t),btn:'Start',go:()=>chapter(next.t)};
- const weak=res.reduce((a,b)=>b.s.pct<a.s.pct?b:a);
- return {label:'Worth repeating',title:shortTitle(weak.t),note:weak.s.pct+' %',btn:'Start',go:()=>chapter(weak.t)};
+/* ---------- план на сегодня: слова → ошибки → одна тема ---------- */
+let run=null; // шаг, который сейчас проходят: {p — план, base и goal — сколько заданий уже было проверено и сколько нужно, skipped}
+const PLAN_ERR=10,PLAN_TOPIC=10;
+function pickTopic(){
+ const res=LESSONS.map(t=>({t,s:tryOf(t.id)}));
+ const open=res.filter(r=>r.s&&!r.s.done&&checked(r.s)<r.s.order.length).sort((a,b)=>(b.s.seen||b.s.start||0)-(a.s.seen||a.s.start||0))[0];
+ if(open)return {kind:'cont',id:open.t.id,goal:Math.min(PLAN_TOPIC,open.s.order.length-checked(open.s)),base:checked(open.s)};
+ const weak=LESSONS.map(t=>({t,p:PROG.average(t.id)})).filter(r=>r.p!=null&&r.p<.8).sort((a,b)=>a.p-b.p)[0];
+ if(weak)return {kind:'weak',id:weak.t.id,goal:Math.min(PLAN_TOPIC,weak.t.items.filter(q=>q.t!=='essay').length),base:0};
+ const next=res.find(r=>!r.s);
+ return next?{kind:'new',id:next.t.id,goal:Math.min(PLAN_TOPIC,next.t.items.length),base:0}:null;
 }
+// Тема, начатая сегодня: сколько осталось; null — уже пройдена
+function topicLeft(c){
+ const s=tryOf(c.kind==='weak'?'PLAN-TOP':c.id);
+ if(!c.on&&(c.kind==='weak'||(c.kind==='new'&&!s)))return c.goal;
+ if(!s||s.done)return 0;
+ const n=checked(s);return Math.min(s.order.length-n,c.goal-Math.max(0,n-c.base));
+}
+const queueLeft=p=>p.words.filter(([w,again])=>wordBy(w)&&(again||!PROG.wordDone(w)));
+function planSteps(p){
+ const list=[];
+ if(p.step<1){const n=p.words?queueLeft(p).length:todayWords().length;if(n)list.push({k:'words',n})}
+ if(p.step<2){const s=p.err&&tryOf('PLAN-ERR'),n=p.err?(s&&!s.done?s.order.length-checked(s):0):Math.min(PLAN_ERR,PROG.mistakes(isMistakable).due.length);if(n)list.push({k:'err',n})}
+ if(p.step<3){const c=p.topic,n=c?topicLeft(c):0,t=c&&LESSONS.find(t=>t.id===c.id);if(t&&n>0)list.push({k:'topic',n,c,t,theory:c.kind==='new'&&!tryOf(t.id)})}
+ return list;
+}
+// План дня; тема выбирается один раз и дальше не меняется, даже если открыть другую главу
+function dayPlan(){const p=PROG.plan();if(p.step<3&&!p.topic){p.topic=pickTopic();if(p.topic)PROG.showPlan(p)}return p}
+const stepName=st=>st.k==='words'?_(st.n+' words'):st.k==='err'?_(st.n+' mistakes'):esc(briefTitle(st.t));
+function startStep(p,st){
+ p.step={words:0,err:1,topic:2}[st.k];
+ const begin=(goal,base)=>{run={p,goal,base,skipped:new Set()};PROG.savePlan(p)};
+ if(st.k==='words'){
+  if(p.words)p.words=queueLeft(p);else{p.words=todayWords().map(w=>[vk(w),0]);p.size=p.words.length}
+  begin(0,0);
+  return drawCard(newDeck('TODAY',p.words.map(x=>wordBy(x[0])),{today:true,plan:true,size:Math.max(p.size||0,p.words.filter(x=>!x[1]).length),again:new Set(p.words.flatMap((x,i)=>x[1]?[i]:[]))}));
+ }
+ if(st.k==='err'){
+  if(p.err){begin(tryOf('PLAN-ERR').order.length,0);return openTry('PLAN-ERR')}
+  const ref=PROG.mistakes(isMistakable).due.slice(0,PLAN_ERR);
+  p.err=1;begin(ref.length,0);return start(pickOf('PLAN-ERR',TITLES['PLAN-ERR'],ref),'learn');
+ }
+ const c=p.topic=st.c,t=st.t,s=tryOf(t.id);
+ if(c.kind==='weak'){
+  if(c.on){begin(c.goal,0);return openTry('PLAN-TOP')}
+  // сначала задания из копилки ошибок, в конце — те, что ждут второго верного ответа
+  const m=PROG.mistakes(isMistakable),due=new Set(m.due.map(String)),all=new Set(m.all.map(String)),rank=r=>due.has(String(r))?0:all.has(String(r))?2:1;
+  const ref=shuffle(t.items.flatMap((q,i)=>q.t==='essay'?[]:[[t.id,i]])).sort((a,b)=>rank(a)-rank(b)).slice(0,c.goal);
+  c.on=1;begin(c.goal,0);return start(pickOf('PLAN-TOP',t.title,ref,t.theory),'learn');
+ }
+ if(!s){c.base=0;begin(c.goal,0);const r=run;return chapter(t,()=>{c.on=1;run=r;PROG.savePlan(p);start(t,'learn')})}
+ c.on=1;c.base=Math.min(c.base,checked(s));begin(c.goal,c.base); // меньше, если главу начали заново
+ S=s;T=t;if(S.chk[S.order[S.i]])S.i=nextOpen();save();openTry(t.id);
+}
+// следующее непроверенное задание после текущего, иначе первое оставшееся, иначе -1
+function nextOpen(skipped=new Set()){const free=S.order.map((k,j)=>S.chk[k]||skipped.has(j)?-1:j).filter(j=>j>=0);return free.find(j=>j>S.i)??free[0]??-1}
+function planNext(){
+ if(!S.chk[S.order[S.i]])run.skipped.add(S.i);
+ const j=nextOpen(run.skipped);
+ if(checked(S)-run.base<run.goal&&j>=0){S.i=j;return render()}
+ const rest=nextOpen();
+ if(rest<0)complete();else{S.i=rest;save()}
+ stepDone();
+}
+function stepDone(){
+ const p=run.p;p.step++;PROG.savePlan(p);
+ const left=p.day===PROG.today()?planSteps(p):[];
+ if(!left.length)return goUp();
+ const st=left[0],note=st.k==='topic'?_(`${st.theory?'theory and ':''}${st.n} exercises`):'';
+ goto(home);
+ screen('home',`${ic('x',I.x,'Close')}<span></span>`,`<div><p class="mute small">${_('Next step')}</p><h1 class="big" style="margin-top:4px">${st.k==='topic'?esc(shortTitle(st.t)):stepName(st)}</h1>${note?`<p class="mute" style="margin-top:4px">${note}</p>`:''}</div>`,`<button class="main" id="go">${_('Start')}</button>`);
+ live=home;on('#x',goUp);on('#go',runPlan);
+}
+function runPlan(){const p=dayPlan(),st=planSteps(p)[0];if(st)startStep(p,st);else home()}
+function more(){ // ещё одна тема сверх плана
+ const p=dayPlan(),left=planSteps(p);
+ if(left.length)return startStep(p,left[0]);
+ p.step=2;p.topic=pickTopic();p.extra=1;const st=planSteps(p)[0];
+ if(st)startStep(p,st);else testPage({id:'MIX',title:TITLES.MIX});
+}
+function openExam(){return TESTS.map(t=>({t,s:tryOf(t.id)})).filter(r=>r.s&&!r.s.done&&r.s.mode==='exam').sort((a,b)=>(b.s.seen||b.s.start)-(a.s.seen||a.s.start))[0]}
 function home(){
- up=null;const s=suggestion(),d=daysLeft(),words=new Set(VOCAB.flatMap(d=>d.w.map(vk))).size;
+ up=null;run=null;
+ const p=dayPlan(),steps=planSteps(p),done=!steps.length||p.extra,begun=p.step>0||p.words,ex=openExam(),d=daysLeft(),words=allWords().length;
  screen('home',`<span>${d>0?_(`${d} days to the exam`):d===0?_('The exam is today'):'Deutsch A1'}</span><span class="icons">${ic('look',I.look,'Appearance')}${ic('menu',I.menu,'Menu')}</span>`,
-  `<div><p class="mute small">${_(s.label)}</p><h1 class="big" style="margin-top:4px">${esc(s.title)}</h1>${s.note?`<p class="mute small" style="margin-top:4px">${s.note}</p>`:''}</div>`,
-  `<button class="main" id="go" style="margin-bottom:14px">${_(s.btn)}</button>
+  `<div><h1 class="big">${_(done?'Done for today':'Plan for today')}</h1>${steps.length?`<p class="mute" style="margin-top:6px">${steps.map(stepName).join(' · ')}</p>`:''}</div>`,
+  `<button class="${done?'sec':'main'}" id="go" style="margin-bottom:14px">${_(done&&!steps.length?'A little more':begun?'Continue':'Start')}</button>
+  ${ex?`<button class="row" id="exam"><span>${_('Exam')}: ${esc(_(ex.t.title))}</span><span>${progress(ex.s)}</span></button>`:''}
   <button class="row" id="book"><span>${_('Textbook')}</span><span>${_(LESSONS.length+' chapters')}</span></button>
   <button class="row" id="cards"><span>${_('Flashcards')}</span><span>${_(words+' words')}</span></button>
   <button class="row" id="tests"><span>${_('Tests')}</span><span>${_(TESTS.length+' tests')}</span></button>`);
- on('#go',s.go);on('#book',book);on('#cards',decks);on('#tests',tests);on('#look',look);
+ live=home;shownDay=PROG.today();
+ on('#go',done?more:runPlan);on('#exam',()=>openTry(ex.t.id));on('#book',book);on('#cards',decks);on('#tests',tests);on('#look',look);
  on('#menu',()=>menu([[_('Language'),()=>{LOOK.set('zt-lang',RU()?'en':'ru');location.reload()},RU()?'English':'Русский'],soundItem(),[_('How to use'),howto]]));
 }
 function howto(){
- const p=['Textbook: read the chapter theory, then do the exercises. While you practise, the theory is in the menu at the top right.',
+ const p=['Plan for today: words to repeat, your mistakes, then one topic — about 15–20 minutes. You can stop at any point and go on later the same day.',
+  'Textbook: read the chapter theory, then do the exercises. While you practise, the theory is in the menu at the top right.',
   'Practice: tap an answer and it is checked at once; the correct sentence is read aloud. Tap the text or the button to go on.',
   'Exam: 60 minutes, random order, no going back, audio at most twice. The clock stops when you leave.',
-  'Flashcards: tap the card to see the translation. The menu switches the direction and typing the answer.',
+  'Flashcards: tap the card to see the translation. A word you know comes back after 1, 3, 7, 14 and 30 days, one you don’t know — tomorrow. The menu switches the direction and typing the answer.',
+  'My mistakes (in Tests): an exercise leaves the list after right answers on two different days.',
   'On a computer: keys 1–4 pick an answer, Enter checks and goes on. For cards: Space opens, ← don’t know, → know.',
   'The voice is the browser’s speech synthesis. Final test (Abschlusstest): Monday 25.01 — grammar, listening, reading, writing.'];
  panel(panelTop(_('How to use'))+p.map(x=>`<p style="margin:0 0 12px">${_(x)}</p>`).join(''));bindX();
@@ -403,37 +535,49 @@ function look(){
  };
  draw();
 }
-const listScreen=(title,rows)=>{screen('list',`${ic('x',I.back,'Back')}<span></span>`,`<h1 class="big" style="margin-bottom:8px">${_(title)}</h1>${rows}`);on('#x',goUp)};
+const listScreen=(title,rows,note)=>{screen('list',`${ic('x',I.back,'Back')}<span></span>`,`<h1 class="big" style="margin-bottom:8px">${_(title)}</h1>${note?`<p class="mute small" style="margin-bottom:8px">${note}</p>`:''}${rows}`);on('#x',goUp)};
 const progress=s=>!s?'':s.done?s.pct+' %':_(`${s.i+1} of ${s.order.length}`);
 const itemRow=(attr,id,title,note)=>`<button class="row" ${attr}="${id}"><span>${esc(title)}</span><span>${note}</span></button>`;
 function book(){
  goto(home);
- listScreen('Textbook',LESSONS.map(t=>itemRow('data-l',t.id,_(t.title),progress(store.get(key(t.id))))).join(''));
+ listScreen('Textbook',LESSONS.map(t=>itemRow('data-l',t.id,_(t.title),progress(tryOf(t.id)))).join(''));
  on('[data-l]',e=>chapter(LESSONS.find(t=>t.id===e.dataset.l)));
 }
 function tests(){
  goto(home);
  const mix={id:'MIX',title:'Mix of all chapters'};
- listScreen('Tests',TESTS.concat(mix).map(t=>itemRow('data-t',t.id,_(t.title),progress(store.get(key(t.id))))).join(''));
- on('[data-t]',e=>testPage(TESTS.find(t=>t.id===e.dataset.t)||mix));
+ listScreen('Tests',TESTS.concat(mix).map(t=>itemRow('data-t',t.id,_(t.title),progress(tryOf(t.id)))).join('')+itemRow('data-err','',_('My mistakes'),PROG.mistakes(isMistakable).due.length||''));
+ live=tests;on('[data-t]',e=>testPage(TESTS.find(t=>t.id===e.dataset.t)||mix));on('[data-err]',mistakes);
 }
-function chapter(t){
- goto(book);
- const s=store.get(key(t.id)),un=s&&!s.done;
+// Простая страница: заголовок, пара строк, одна кнопка
+function note(parent,title,text,btn,fn){
+ goto(parent);
+ screen('home',`${ic('x',I.back,'Back')}<span></span>`,`<div><h1 class="big">${title}</h1>${text.map((t,i)=>`<p class="${i||text.length<2?'mute':''}" style="margin-top:8px">${t}</p>`).join('')}</div>`,`<button class="main" id="go">${btn}</button>`);
+ on('#x',goUp);on('#go',fn);
+}
+function mistakes(){
+ const {due,total}=PROG.mistakes(isMistakable);
+ if(due.length)note(tests,_('My mistakes'),[_(`${due.length} for today, ${total} in all`),_('An exercise leaves the list after right answers on two different days.')],_('Start'),()=>start(pickOf('ERR','My mistakes',PROG.mistakes(isMistakable).due.slice(0,20)),'learn'));
+ else note(tests,_('Nothing to repeat now'),[_(total?'The next ones come tomorrow.':'Exercises you get wrong will be collected here.')],_('Done'),goUp);
+ live=mistakes;
+}
+function chapter(t,plan){ // plan — продолжить шаг плана после теории
+ goto(plan?home:book);
+ const s=tryOf(t.id),un=s&&!s.done;
  screen('list',`${ic('x',I.back,'Back')}${s?ic('menu',I.menu,'Menu'):'<span></span>'}`,`<h1 class="big s2">${esc(_(t.title))}</h1><p class="mute" style="margin:8px 0 12px">${esc(_(t.goal))}</p>${theoryHTML(t)}`,
-  `<button class="main" id="go">${un?`${_('Continue exercises')} · ${progress(s)}`:_(`Exercises (${t.items.length})`)}</button>`);
- on('#x',goUp);on('#go',()=>un?open(t.id):start(t,'learn'));
- on('#menu',()=>menu([un&&[_('Start over'),()=>startFresh(t,'learn')],s.done&&[_('Last result'),()=>open(t.id),progress(s)]]));
+  `<button class="main" id="go">${un?`${_('Continue exercises')} · ${progress(s)}`:_(`Exercises (${plan?run.goal:t.items.length})`)}</button>`);
+ tables(app);on('#x',goUp);on('#go',plan||(()=>un?openTry(t.id):start(t,'learn')));
+ on('#menu',()=>menu([un&&[_('Start over'),()=>startFresh(t,'learn')],s.done&&[_('Last result'),()=>openTry(t.id),progress(s)]]));
 }
 function testPage(t){
  goto(tests);
- const s=store.get(key(t.id)),un=s&&!s.done,isMix=t.id==='MIX';
+ const s=tryOf(t.id),un=s&&!s.done,isMix=t.id==='MIX';
  const about=isMix?_('25 random textbook exercises — a new set every time'):`${_(t.sub)} · ${_(t.items.length+' tasks')}`;
  const rules=isMix?'':_('Exam: 60 minutes, no going back, audio at most twice. Practice: every answer is checked at once.');
  const list=[un&&['cont',_('Continue'),_(`question ${s.i+1} of ${s.order.length}`)],isMix?['mix',_('New mix')]:['exam',_('Exam')],!isMix&&['learn',_('Practice')],s&&s.done&&['last',_('Last result'),progress(s)]].filter(Boolean);
  screen('home',`${ic('x',I.back,'Back')}<span></span>`,`<div><h1 class="big">${esc(_(t.title))}</h1><p style="margin-top:8px">${esc(about)}</p><p class="mute" style="margin-top:8px">${rules}</p></div>`,
   list.map(([id,label,note],i)=>i?`<button class="row" id="${id}"><span>${label}</span><span>${note||''}</span></button>`:`<button class="main" id="${id}" style="margin-bottom:14px">${label}${note?' · '+note:''}</button>`).join(''));
- on('#x',goUp);on('#cont,#last',()=>open(t.id));on('#exam',()=>startFresh(t,'exam'));on('#learn,#mix',()=>startFresh(t,'learn'));
+ on('#x',goUp);on('#cont,#last',()=>openTry(t.id));on('#exam',()=>startFresh(t,'exam'));on('#learn,#mix',()=>startFresh(t,'learn'));
 }
 
 /* ---------- вопрос: текст ---------- */
@@ -464,6 +608,7 @@ const upAt=(text,k,w)=>{const p=text.split('___');return ZT_SAY.atStart(p.slice(
 const sizeOf=s=>{const n=s.replace(/\s+/g,' ').length;return n<=48?'':n<=95?'s2':'s3'};
 const heading=(text,html,cls='')=>`<h1 class="big ${sizeOf(text)} ${cls}" lang="de">${html||esc(text)}</h1>`;
 const taskHTML=(task,only)=>task?`<${only?'h1':'p'} class="mute" style="font-weight:400">${esc(task)}</${only?'h1':'p'}>`:'';
+const blankHTML=(words,attr='')=>`<span class="blank" ${attr}>${[...new Set(words)].map(w=>`<span class="ghost" aria-hidden="true">${esc(w)}</span>`).join('')}<span class="word"></span></span>`;
 const multiRows=text=>text.includes(' · ')?text.split(' · '):/^[^_]*___(, [^_]*___)+$/.test(text)?text.split(', '):null;
 const KEYS=`<div class="keys">${[...'äöüßÄÖÜ'].map(c=>`<button type="button" data-k="${c}" tabindex="-1">${c}</button>`).join('')}</div>`;
 const rightOf=(q,k)=>q.t==='multi'?(q.show?q.show[k]:q.a[k][0]):q.t==='gap'?q.a[k]:q.rows[k][1];
@@ -489,12 +634,11 @@ function view(q,qi){
 function choice(q,qi,p){
  const tf=q.t==='tf',opts=tf?[[true,'Wahr'],[false,'Falsch']]:perm(qi,q.o.length).map(k=>[k,q.o[k]]);
  const gaps=tf?0:p.text.split('___').length-1,parts=o=>ZT_SAY.splitOption(o,gaps);
- const widest=k=>q.o.map(o=>parts(o)[k]||'').reduce((x,y)=>x.length>y.length?x:y);
- const head=p.text+(gaps?widest(0):'');
+ const words=k=>q.o.map(o=>parts(o)[k]||''),longest=gaps?words(0).reduce((x,y)=>x.length>y.length?x:y):'';
  const word=v=>{if(gaps)$$('.word').forEach((w,k)=>w.textContent=parts(q.o[v])[k]||'')};
  const mark=()=>{const v=S.ans[qi];$$('.opt').forEach((b,j)=>{b.classList.toggle('sel',opts[j][0]===v);b.setAttribute('aria-pressed',opts[j][0]===v)});if(v!=null&&!tf)word(v)};
  return {
-  mid:taskHTML(p.task)+heading(head,gaps?withBlanks(p.text,k=>`<span class="blank"><span class="ghost" aria-hidden="true">${esc(widest(k))}</span><span class="word"></span></span>`):esc(p.text).replace(/\n/g,'<br>'),gaps&&widest(0).length>12?'loose':'')+(q.t==='listen'?player(q,qi):''),
+  mid:taskHTML(p.task)+heading(p.text+longest,gaps?withBlanks(p.text,k=>blankHTML(words(k))):esc(p.text).replace(/\n/g,'<br>'),longest.length>12?'loose':'')+(q.t==='listen'?player(q,qi):''),
   dock:`<div class="opts">${opts.map(o=>`<button class="opt">${esc(o[1])}</button>`).join('')}</div>`,
   bind(){mark();if(q.t==='listen')bindPlayer(q,qi);
    $$('.opt').forEach((b,j)=>b.onclick=()=>{if(tooSoon())return;setA(qi,opts[j][0]);mark();if(learn())check()})},
@@ -507,7 +651,7 @@ function typed(q,qi,p,a){
  const wide=q.a?Math.max(8,...q.a.map(x=>x.length+1)):0;
  const field=word?`<input type="text" ${attrs} class="inl" style="width:${wide}ch">`:`<textarea ${attrs} class="area line" rows="${q.set?3:2}"></textarea>`;
  return {
-  mid:taskHTML(p.task)+(inline?heading(p.text+'x'.repeat(wide),withBlanks(p.text,()=>field)):`${heading(p.text)}${q.grid?`<p class="letters">${q.grid}</p>`:''}${word?`<div class="big s2">${field}</div>`:field}`),
+  mid:taskHTML(p.task)+(inline?heading(p.text+'x'.repeat(wide),withBlanks(p.text,()=>field)):`${heading(p.text)}${q.grid?`<p class="letters">${q.grid}</p>`:''}${word?`<div class="big s2" ${wide>22?'style="font-size:17px"':''}>${field}</div>`:field}`),
   dock:KEYS,
   bind(){const f=$('#in');f.value=a||'';f.oninput=()=>{if(/\n/.test(f.value))f.value=f.value.replace(/\n/g,'');setA(qi,f.value)};enter(f)},
   settle(){const f=$('#in'),r=shownRight(q,S.ans[qi]||'');f.value=inline?upAt(p.text,0,r):r;f.readOnly=true;f.classList.add('good')}};
@@ -560,13 +704,13 @@ function order(q,qi,p,a){
 }
 function gap(q,qi,p,a){
  const v=q.a.map((_,k)=>(a&&a[k])||null);let act=Math.max(0,v.findIndex(x=>!x));
- const widest=q.bank.reduce((x,y)=>x.length>y.length?x:y),words=perm(qi,q.bank.length).map(i=>q.bank[i]);
+ const words=perm(qi,q.bank.length).map(i=>q.bank[i]);
  const draw=()=>{$$('.gapw').forEach((g,k)=>{g.querySelector('.word').textContent=v[k]||'';g.classList.toggle('act',k===act);g.setAttribute('aria-label',`${_('Gap')} ${k+1}: ${v[k]||'…'}`)});$$('.bank .chip').forEach((c,i)=>c.classList.toggle('used',v.includes(words[i])))};
  const commit=()=>{setA(qi,v.some(Boolean)?[...v]:'');draw()};
  return {
-  mid:taskHTML(p.task,true)+`<p class="text" lang="de">${withBlanks(q.parts.join('___'),()=>fld(`<button class="gapw"><span class="blank" style="border:0"><span class="ghost" aria-hidden="true">${esc(widest)}</span><span class="word"></span></span></button>`))}</p>`,
+  mid:taskHTML(p.task,true)+`<p class="text" lang="de">${withBlanks(q.parts.join('___'),()=>fld(`<button class="gapw">${blankHTML(q.bank,'style="border:0;white-space:nowrap"')}</button>`))}</p>`,
   dock:`<div class="bank chips" lang="de">${words.map(w=>`<button class="chip">${esc(w)}</button>`).join('')}</div>`,
-  hint:_('Pick a gap, then a word. Tap a filled gap twice to clear it.'),
+  hint:_('Tap the words. To remove a word, tap its gap twice.'),
   bind(){draw();
    $$('.gapw').forEach((g,k)=>g.onclick=()=>{if(v[k]&&k===act)v[k]=null;act=k;commit()});
    $$('.bank .chip').forEach((c,i)=>c.onclick=()=>{const w=words[i],o=v.indexOf(w);if(o>=0)v[o]=null;v[act]=w;const nx=v.findIndex(x=>!x);act=nx>=0?nx:act;commit();$$('.gapw')[act].scrollIntoView({block:'nearest'})})},
@@ -610,27 +754,29 @@ function bindPlayer(q,qi){
 let Q=null,since=0; // Q — текущий вопрос: {q,qi,v}
 const tooSoon=()=>Date.now()-since<350; // второе касание двойного нажатия
 const TAP_ON=['mc','tf','fill','short','order']; // длинные задания дальше — только кнопкой
-function verdict(q,a){
+// shown — задание проверено: пустой ответ тогда значит «показать ответ»
+function verdict(q,a,shown){
  const g=grade(q,a);if(g===null)return '';
+ if(isEmpty(a))return _(shown?'Answer shown':'No answer');
  if(g>=1)return _('Correct');
- if(slots(q)&&g>0){const m=marks(q,a);return _(`Correct: ${m.filter(Boolean).length} of ${m.length}`)}
- return _('Not quite');
+ const n=q.set?q.set.length:slots(q);
+ return g>0?_(`Correct: ${Math.round(g*n)} of ${n}`):_('Wrong');
 }
 function feedback(q,a){
  if(q.t==='essay')return essayHelp(q);
  const own=['fill','short','order'].includes(q.t)&&grade(q,a)<1?(isEmpty(a)?'':q.t==='order'?a.map(i=>q.w[i]).join(' ').replace(/ ([.,!?])/g,'$1'):a):'';
- return `<p><b>${verdict(q,a)}</b>${own?` · <s class="gone">${esc(own)}</s>`:''}</p>${q.t==='tf'&&q.say?`<p class="ok" lang="de"><b>${esc(q.say)}</b></p>`:''}${q.ex?`<p class="mute">${q.ex}</p>`:''}`;
+ return `<p><b>${verdict(q,a,true)}</b>${own?` · <s class="gone">${esc(own)}</s>`:''}</p>${q.t==='tf'&&q.say?`<p class="ok" lang="de"><b>${esc(q.say)}</b></p>`:''}${q.ex?`<p class="mute">${q.ex}</p>`:''}`;
 }
 function render(){
  if(S.done)return results();
  const qi=S.order[S.i],q=T.items[qi],exam=!learn(),N=S.order.length,done=!exam&&S.chk[qi];
  const v=view(q,qi),hint=v.hint||parse(q).hint;
  goto(home);S.seen=Date.now();
- screen('quiz',`${ic('x',I.x,'Close')}<div class="bar" role="progressbar" aria-label="${_(`Question ${S.i+1} of ${N}`)}" aria-valuemin="0" aria-valuemax="${N}" aria-valuenow="${S.i}"><i></i></div>${exam?'<span class="timer" role="timer"></span>':ic('say',I.say,'Listen to the sentence','hide')}<span class="icons">${ic('menu',I.menu,'Menu')}</span>`,
+ screen('quiz',`${ic('x',I.x,'Close')}<div class="bar" role="progressbar" aria-label="${_(run?'Plan for today':`Question ${S.i+1} of ${N}`)}" aria-valuemin="0" aria-valuemax="${run?run.goal:N}" aria-valuenow="${run?checked(S)-run.base:S.i}"><i></i></div>${exam?`<span class="num">${S.i+1}/${N}</span><span class="timer" role="timer"></span>`:ic('say',I.say,'Listen to the sentence','hide')}<span class="icons">${ic('menu',I.menu,'Menu')}</span>`,
   `${v.mid}<div class="fb" aria-live="polite"></div><div id="script"></div>`,
   `${v.dock}<button class="main" id="next"></button>`);
  Q={q,qi,v};since=Date.now();
- $('.bar i').style.width=(S.i+(done?1:0))/N*100+'%';
+ bar(done);
  v.bind();
  // место под разбор занято заранее, чтобы при проверке ничего не сдвинулось
  const fb=$('.fb');
@@ -647,8 +793,9 @@ function render(){
  if(exam)startClock();
  const f=!done&&q.t!=='essay'&&$('.inl,#in');if(f)f.focus();
 }
+const bar=done=>$('.bar i').style.width=Math.min(1,run?(checked(S)-run.base)/run.goal:(S.i+(done?1:0))/S.order.length)*100+'%';
 function updateMain(){
- const n=$('#next'),{q,qi}=Q,a=S.ans[qi],last=S.i===S.order.length-1;
+ const n=$('#next'),{q,qi}=Q,a=S.ans[qi],last=!run&&S.i===S.order.length-1;
  n.className='main';n.disabled=false;
  if(learn()){
   if(S.chk[qi])n.textContent=_(last?'Finish':'Next');
@@ -676,9 +823,11 @@ function enter(f){
  f.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();if(!e.repeat)go()}};
  f.onbeforeinput=e=>{if(e.inputType==='insertLineBreak'){e.preventDefault();go()}};
 }
-function check(){
+function check(shown){ // shown === true — ответ показан по просьбе: верным не считается
  const {q,qi}=Q;if(S.chk[qi])return;
+ const g=grade(q,S.ans[qi]),again=S.again&&S.again[qi];
  S.chk[qi]=true;save();since=Date.now();
+ if(!again&&!(shown===true&&g>=1))record(qi,g); // «Ещё раз» в той же попытке не засчитывается
  if(soundOn())say(ZT_SAY.auto(q,S.ans[qi])); // синхронно в обработчике касания: иначе iPhone промолчит
  else hush();
  settle();
@@ -691,21 +840,24 @@ function settle(){
  $('.fb').innerHTML=feedback(q,S.ans[qi]);
  if(q.t==='listen'){$('#script').innerHTML=scriptHTML(q);$('#scr').classList.add('hide')}
  $$('.keys').forEach(k=>k.classList.add('hide'));
- $('.bar i').style.width=(S.i+1)/S.order.length*100+'%';
+ bar(true);
  $('#say').classList.toggle('hide',!ZT_SAY.lines(q).length);
  updateMain();fade();
 }
 function next(){
+ if(run)return planNext();
  if(S.i<S.order.length-1){S.i++;return render()}
  const left=S.order.filter(k=>learn()?!S.chk[k]&&isEmpty(S.ans[k]):isEmpty(S.ans[k]));
  if(!left.length)return finish();
  ask(_(`Unanswered: ${left.length}`),learn()?'':_('You cannot change your answers after this.'),_(learn()?'Go to them':'Stay'),_(learn()?'Finish':'Submit'),finish);
  if(learn())dlg.querySelector('[data-x]').onclick=()=>{dlg.close();S.i=S.order.indexOf(left[0]);render()};
 }
-function finish(){
+function finish(){complete();render()}
+function complete(){
  stopClock();
+ if(!learn())S.order.forEach(k=>record(k,grade(T.items[k],S.ans[k])));
  const auto=S.order.filter(k=>T.items[k].t!=='essay'),pts=auto.reduce((s,k)=>s+grade(T.items[k],S.ans[k]),0);
- S.pts=pts;S.max=auto.length;S.pct=auto.length?Math.round(pts/auto.length*100):0;S.done=true;S.end=Date.now();save();render();
+ S.pts=pts;S.max=auto.length;S.pct=auto.length?Math.round(pts/auto.length*100):0;S.done=true;S.end=Date.now();save();
 }
 const askExit=()=>ask(_('Leave the exam?'),_('The clock stops and your answers are kept. You can continue later.'),_('Stay'),_('Leave'),()=>{stopClock();goUp()});
 
@@ -713,13 +865,13 @@ const askExit=()=>ask(_('Leave the exam?'),_('The clock stops and your answers a
 function quizMenu(){
  const {q,qi}=Q,chk=S.chk[qi],l=ZT_SAY.lines(q);
  menu([
-  T.theory&&[_('Theory'),()=>{panel(panelTop(esc(shortTitle(T.base||T)))+theoryHTML(T),'wide');bindX()}],
+  T.theory&&[_('Theory'),()=>{panel(panelTop(esc(shortTitle(T.base||T)))+theoryHTML(T),'wide');tables(dlg);bindX()}],
   chk&&l.length&&[_('Listen slowly'),()=>say(l,true)],
-  !chk&&[_('Show the answer'),check],
+  !chk&&[_('Show the answer'),()=>check(true)],
   !chk&&[_('Skip'),next],
-  chk&&[_('Try again'),()=>{delete S.chk[qi];delete S.ans[qi];render()}],
+  chk&&[_('Try again'),()=>{(S.again=S.again||{})[qi]=1;delete S.chk[qi];delete S.ans[qi];render()}],
   S.i>0&&[_('Previous question'),()=>{S.i--;render()}],
-  [_('All questions'),mapPanel,_(`${S.i+1} of ${S.order.length}`)],
+  [_('All questions'),mapPanel,run?_(`${Math.min(run.goal,checked(S)-run.base+(chk?0:1))} of ${run.goal}`):_(`${S.i+1} of ${S.order.length}`)],
   soundItem(),
   [_('Copy for Claude'),()=>copy(askText(q,qi))]]);
 }
@@ -776,60 +928,77 @@ function results(){
  const base=T.base||T,parent=base.goal?book:tests;
  const pts=(Math.round(S.pts*10)/10).toString();
  goto(parent);
- const doRedo=()=>start({id:base.id+'-fix',base,title:_(base.title)+' · '+_('mistakes'),theory:base.theory,items:redo.map(k=>T.items[k])},'learn');
- const again=()=>start(T.id==='MIX'?newMix(25):T,S.mode);
+ const doRedo=()=>start({id:base.id+'-fix',base,title:_(base.title)+' · '+_('mistakes'),theory:base.theory,items:redo.map(k=>T.items[k]),ref:redo.map(k=>T.ref?T.ref[k]:[T.id,k])},'learn');
+ const again=()=>T.id==='ERR'?mistakes():start(T.id==='MIX'?newMix(25):T,S.mode);
  screen('list',`${ic('x',I.x,'Close')}<span>${_('Result')}</span><span class="icons">${ic('menu',I.menu,'Menu')}</span>`,
   `<div style="padding:12px 0 20px"><h1 class="mute" style="font-weight:400">${esc(shortTitle(T))}</h1><p class="score">${pct} %</p>
   <p class="mute">${note} · ${_(`${RU()?pts.replace('.',','):pts} of ${S.max} points`)}${used?' · '+_(`time ${used}`):''}</p></div>
   <h2 class="big s3">${_('Review')}</h2>
   ${S.order.map((k,j)=>{const q=T.items[k],a=S.ans[k],c=g(k),p=parse(q),l=ZT_SAY.lines(q);
-   return `<details class="rq" ${c===null||c<1?'open':''}><summary><span class="n ${c>=1&&c!==null?'ok':''}">${j+1}</span><span ${c>=1&&c!==null?'':'class="mute"'}>${c===null?_('Text'):verdict(q,a)}${c>=1&&c!==null?` <span class="mute">· ${esc((p.text||p.task).split('\n')[0].replace(/___/g,'…').slice(0,40))}</span>`:''}</span></summary>
+   return `<details class="rq" ${c===null||c<1?'open':''}><summary><span class="n ${c>=1&&c!==null?'ok':''}">${j+1}</span><span class="sum ${c>=1&&c!==null?'':'mute'}">${c===null?_('Text'):verdict(q,a,learn()&&S.chk[k])}${c>=1&&c!==null?` <span class="mute">· ${esc((p.text||p.task).replace(/\s*___\s*/g,' … ').replace(/\n/g,' '))}</span>`:''}</span></summary>
    <div class="body"><div class="sol" lang="de">${solution(q,a)}</div>${q.ex?`<p class="mute">${q.ex}</p>`:''}${q.t==='listen'?`<details><summary class="lnk">${_('Transcript')}</summary>${scriptHTML(q)}</details>`:''}${l.length?`<button class="ic" data-s="${k}" aria-label="${_('Listen to the sentence')}">${I.say}</button>`:''}</div></details>`}).join('')}
   <p class="mute small" style="margin-top:20px">${_('Course scale: 86% sehr gut, 74% gut, 62% befriedigend, 50% genügend. The essay is not included in the percentage; the teacher grades it.')}</p>`,
   redo.length?`<button class="main" id="redo">${_('Practise my mistakes')} · ${redo.length}</button>`:`<button class="main" id="done">${_('Done')}</button>`);
  on('#x,#done',goUp);on('#redo',doRedo);on('[data-s]',e=>say(ZT_SAY.lines(T.items[e.dataset.s])));
  $$('.rq').forEach(d=>d.ontoggle=fade);
- on('#menu',()=>menu([[_('Start over'),again],wrong.length&&[_('Copy mistakes for Claude'),()=>copy(`${_('Result')} (${_(T.title)}): ${pct}%.\n${_('Please go through my mistakes with me:')}\n${wrong.map(k=>{const q=T.items[k];return `• ${(q.q||'').replace(/\n/g,' ')}\n  ${_(q.t==='essay'?'My text:':'My answer:')} ${ansText(q,S.ans[k])}`}).join('\n')}`)],T.theory&&[_('Theory'),()=>{panel(panelTop(esc(shortTitle(base)))+theoryHTML(T),'wide');bindX()}]]));
+ on('#menu',()=>menu([[_('Start over'),again],wrong.length&&[_('Copy mistakes for Claude'),()=>copy(`${_('Result')} (${_(T.title)}): ${pct}%.\n${_('Please go through my mistakes with me:')}\n${wrong.map(k=>{const q=T.items[k];return `• ${(q.q||'').replace(/\n/g,' ')}\n  ${_(q.t==='essay'?'My text:':'My answer:')} ${ansText(q,S.ans[k])}`}).join('\n')}`)],T.theory&&[_('Theory'),()=>{panel(panelTop(esc(shortTitle(base)))+theoryHTML(T),'wide');tables(dlg);bindX()}]]));
 }
 
 /* ---------- карточки ---------- */
 const vk=w=>w[0],uniq=ws=>[...new Map(ws.map(w=>[vk(w),w])).values()];
-const fcStore={get(){return store.get('zt-fc')||{}},set(v){store.set('zt-fc',v)}};
+const fcStore={get:()=>PROG.read('zt-fc')||{},set:v=>PROG.write('zt-fc',v)},fcOf=(st,w)=>Number(st[vk(w)])||0;
 let F=null;
-const deckWords=id=>{const st=fcStore.get();return id==='ALL'?uniq(VOCAB.filter(d=>!d.extra).flatMap(d=>d.w)):id==='HARD'?uniq(VOCAB.flatMap(d=>d.w).filter(w=>(st[vk(w)]||0)<0)):(VOCAB.find(d=>d.id===id)||{w:[]}).w};
-const deckTitle=id=>{const d=VOCAB.find(d=>d.id===id);return _(id==='ALL'?'All lesson words':id==='HARD'?'Hard words':d.t+(d.extra?' ★':'')).replace(/\s*★\s*/,'')};
+// все слова по одному разу: главные глаголы, колоды уроков, карточки с картинками
+const allWords=()=>uniq([...VOCAB.filter(d=>d.core),...VOCAB.filter(d=>!d.core&&!d.extra),...VOCAB.filter(d=>d.extra)].flatMap(d=>d.w));
+const wordBy=k=>VOCAB.flatMap(d=>d.w).find(w=>vk(w)===k);
+const todayWords=()=>PROG.todayWords(allWords().map(vk)).map(wordBy);
+const deckWords=id=>{const st=fcStore.get();return id==='TODAY'?todayWords():id==='ALL'?uniq(VOCAB.filter(d=>!d.extra).flatMap(d=>d.w)):id==='HARD'?uniq(VOCAB.flatMap(d=>d.w).filter(w=>fcOf(st,w)<0)):(VOCAB.find(d=>d.id===id)||{w:[]}).w};
+const deckTitle=id=>{const d=VOCAB.find(d=>d.id===id);return _(id==='TODAY'?'Today':id==='ALL'?'All lesson words':id==='HARD'?'Hard words':d.t+(d.extra?' ★':'')).replace(/\s*★\s*/,'')};
 function decks(){
  goto(home);
- const st=fcStore.get(),ids=['ALL'].concat(deckWords('HARD').length?'HARD':[],VOCAB.filter(d=>!d.extra).map(d=>d.id),VOCAB.filter(d=>d.extra).map(d=>d.id));
- listScreen('Flashcards',ids.map(id=>{const ws=deckWords(id),k=ws.filter(w=>(st[vk(w)]||0)>0).length;return itemRow('data-d',id,deckTitle(id),k?_(`${k} of ${ws.length}`):_(ws.length+' words'))}).join(''));
- on('[data-d]',e=>openDeck(e.dataset.d));
+ const st=fcStore.get(),ids=['TODAY','ALL'].concat(deckWords('HARD').length?'HARD':[],VOCAB.filter(d=>!d.extra).map(d=>d.id),VOCAB.filter(d=>d.extra).map(d=>d.id));
+ const total=allWords().length,main=deckWords('ALL').length;
+ listScreen('Flashcards',ids.map(id=>{const ws=deckWords(id),k=id==='TODAY'?0:ws.filter(w=>fcOf(st,w)>0).length;return itemRow('data-d',id,deckTitle(id),id==='TODAY'&&!ws.length?_('done'):k?_(`known ${k} of ${ws.length}`):_(ws.length+' words'))}).join(''),_(`${total} words: ${main} from the lessons and ${total-main} more from the picture cards`));
+ live=decks;on('[data-d]',e=>openDeck(e.dataset.d));
 }
 function openDeck(id,words){
- const st=fcStore.get(),sc=w=>st[vk(w)]||0,ws=words||deckWords(id);
+ const st=fcStore.get(),sc=w=>fcOf(st,w),ws=words||deckWords(id);
+ if(id==='TODAY'&&!words)return ws.length?drawCard(newDeck(id,ws,{today:true})):note(decks,_('No words left for today'),[_('More words come tomorrow. Any deck can be opened now.')],_('Done'),goUp);
  if(!ws.length)return decks();
  const list=[...shuffle(ws.filter(w=>sc(w)<0)),...shuffle(ws.filter(w=>sc(w)===0)),...shuffle(ws.filter(w=>sc(w)>0)).sort((a,b)=>sc(a)-sc(b))];
- drawCard({id,list,i:0,open:false,dir:store.get('zt-fc-dir')||'de',type:store.get('zt-fc-type')||false,miss:[],ok:0});
+ drawCard(newDeck(id,list));
 }
+// today: незнакомое слово вернётся в конце ещё раз; again — номера таких повторов; plan — шаг плана дня
+const newDeck=(id,list,opt)=>({id,list,i:0,open:false,dir:store.get('zt-fc-dir')||'de',type:store.get('zt-fc-type')||false,miss:[],ok:0,size:list.length,again:new Set(),...opt});
 const colorDe=s=>esc(s).replace(/(^|\/ )(der|die|das)\b/g,(m,a,g)=>`${a}<span class="${g}">${g}</span>`);
 // пометки к слову написаны по-русски: в английском интерфейсе показываем перевод
 const NOTE_EN={'(мн. ч.)':'(plural)','(только мн. ч.)':'(plural only)','(не отделяется)':'(inseparable)','австр.':'Austrian','ед. ч.':'singular','(мн. die Arbeiten = работы, задания)':'(pl. die Arbeiten = works, tasks)','(мн. die Papiere = документы)':'(pl. die Papiere = documents)'};
 const noteOf=s=>RU()?s:Object.keys(NOTE_EN).sort((a,b)=>b.length-a.length).reduce((t,k)=>t.replace(k,NOTE_EN[k]),s);
 const sayWord=w=>say([w[0].replace(/\(.*?\)/g,'').replace(/…/g,'').trim()]);
 function drawCard(f){
- if(f.i>=f.list.length)return deckDone(f);
+ if(f.i>=f.list.length)return f.plan&&run?stepDone():deckDone(f);
  const w=f.list[f.i],de=f.dir==='de',typing=f.type&&!de,mean=esc(RU()?w[2]:w[3]),note=w[1]?`<p class="mute" lang="de" style="margin-top:6px">${esc(noteOf(w[1]))}</p>`:'';
  const german=`<p class="word1" lang="de">${colorDe(w[0])}</p>${note}`;
- goto(decks);
- screen('cards',`${ic('x',I.x,'Close')}<span>${_(`${f.i+1} of ${f.list.length}`)}</span><span class="icons">${ic('say',I.say,'Pronounce',de?'':'hide')}${ic('menu',I.menu,'Menu')}</span>`,'',
+ goto(f.plan?home:decks);
+ screen('cards',`${ic('x',I.x,'Close')}<span>${f.again.has(f.i)?_('Once more'):_(`${f.size-f.list.slice(f.i).filter((x,j)=>!f.again.has(f.i+j)).length+1} of ${f.size}`)}</span><span class="icons">${ic('say',I.say,'Pronounce',de?'':'hide')}${ic('menu',I.menu,'Menu')}</span>`,'',
   typing?KEYS+`<button class="main" id="chk" disabled>${_('Check')}</button>`:`<div class="two hide"><button class="sec" id="no">${_('Don’t know')}</button><button class="main" id="know">${_('Know')}</button></div>`);
  $('.stage').outerHTML=typing
-  ?`<div class="card"><p class="word1">${mean}</p><div style="width:100%;margin-top:28px"><textarea id="in" class="area line typed" rows="2" lang="de" aria-label="${_('German, with the article')}" placeholder="der / die / das …" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></textarea><div class="fb" aria-live="polite" style="min-height:84px;padding-top:12px"></div></div></div>`
+  ?`<div class="card"><p class="word1">${mean}</p><div style="width:100%;margin-top:28px"><div class="typedbox"><textarea id="in" class="area line typed" rows="2" lang="de" aria-label="${_('German, with the article')}" placeholder="der / die / das …" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></textarea></div><div class="fb" aria-live="polite" style="min-height:84px;padding-top:12px"></div></div></div>`
   :`<button class="card" id="card"><span style="display:block;width:100%">${(de?german:`<p class="word1">${mean}</p>`)}<span class="back" style="display:block"><span class="tip1">${_('Tap to see the answer')}</span><span class="hide" id="back" style="display:block">${de?mean:german}</span></span></span></button>`;
  F=f;since=Date.now();
- const mark=k=>{const st=fcStore.get();st[vk(w)]=k?Math.max(1,(st[vk(w)]||0)+1):-1;fcStore.set(st);if(k)f.ok++;else f.miss.push(w);f.i++;f.open=false;drawCard(f)};
+ const mark=k=>{const st=fcStore.get();st[vk(w)]=k?Math.max(1,fcOf(st,w)+1):-1;fcStore.set(st);PROG.mark(vk(w),k);
+  if(!f.again.has(f.i)){
+   if(k)f.ok++;else f.miss.push(w);
+   if(!k&&f.today){f.again.add(f.list.length);f.list.push(w)}
+  }
+  f.i++;f.open=false;
+  if(f.plan&&run){run.p.words=f.list.slice(f.i).map((x,j)=>[vk(x),f.again.has(f.i+j)?1:0]);PROG.savePlan(run.p)}
+  drawCard(f)};
  on('#x',goUp);on('#say',()=>sayWord(w));
- on('#menu',()=>menu([[_('Direction'),()=>{f.dir=de?'ru':'de';store.set('zt-fc-dir',f.dir);f.open=false;drawCard(f)},RU()?(de?'DE → RU':'RU → DE'):(de?'DE → EN':'EN → DE')],
-  [_('Type the answer'),()=>{f.type=!typing;store.set('zt-fc-type',f.type);if(f.type){f.dir='ru';store.set('zt-fc-dir','ru')}f.open=false;drawCard(f)},_(typing?'on':'off')]]));
+ on('#menu',()=>menu([[_('Direction'),()=>{f.dir=de?'ru':'de';store.set('zt-fc-dir',f.dir);if(typing){f.type=false;store.set('zt-fc-type',false)}f.open=false;drawCard(f)},RU()?(de?'DE → RU':'RU → DE'):(de?'DE → EN':'EN → DE')],
+  [_('Type the answer'),()=>{ // ввод — всегда на немецкий; прежнее направление вернётся, когда ввод выключат
+   f.type=!typing;if(f.type)store.set('zt-fc-back',f.dir);
+   f.dir=f.type?'ru':store.get('zt-fc-back')==='ru'?'ru':'de';store.set('zt-fc-type',f.type);store.set('zt-fc-dir',f.dir);f.open=false;drawCard(f)},_(typing?'on':'off')]]));
  if(!typing){
   const show=o=>{f.open=o;$('#back').classList.toggle('hide',!o);$('.tip1').classList.toggle('hide',o);$('.two').classList.toggle('hide',!o);if(!de)$('#say').classList.toggle('hide',!o)};
   on('#card',()=>show(!f.open));show(f.open);on('#no',()=>mark(false));on('#know',()=>mark(true));
@@ -843,8 +1012,8 @@ function drawCard(f){
    if(res!==null)return mark(res);
    if(!inp.value.trim())return;
    const own=inp.value;res=accept.includes(norm(own));since=Date.now();
-   inp.value=w[0];inp.readOnly=true;inp.classList.add('good');$('.keys').classList.add('hide');$('#say').classList.remove('hide');btn.textContent=_('Next');
-   $('.fb').innerHTML=`<p><b>${_(res?'Correct':'Not quite')}</b>${res?'':` · <s class="gone">${esc(own)}</s>`}</p>${note}`;
+   inp.value=w[0];inp.readOnly=true;inp.parentElement.insertAdjacentHTML('beforeend',`<p class="area line typed" lang="de">${colorDe(w[0])}</p>`);$('.keys').classList.add('hide');$('#say').classList.remove('hide');btn.textContent=_('Next');
+   $('.fb').innerHTML=`<p><b>${_(res?'Correct':'Wrong')}</b>${res?'':` · <s class="gone">${esc(own)}</s>`}</p>${note}`;
    if(soundOn())sayWord(w)};
   inp.oninput=()=>{if(/\n/.test(inp.value))inp.value=inp.value.replace(/\n/g,'');btn.disabled=!inp.value.trim()};
   inp.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();if(!e.repeat)go()}};
@@ -854,10 +1023,11 @@ function drawCard(f){
 }
 function deckDone(f){
  goto(decks);
- screen('list',`${ic('x',I.x,'Close')}<span></span>`,`<div style="padding:12px 0 20px"><h1 class="mute" style="font-weight:400">${esc(deckTitle(f.id))}</h1><p class="score">${f.ok} / ${f.list.length}</p><p class="mute">${_('words you know')}</p></div>
+ screen('list',`${ic('x',I.x,'Close')}<span></span>`,`<div style="padding:12px 0 20px"><h1 class="mute" style="font-weight:400">${esc(deckTitle(f.id))}</h1><p class="score">${_(`${f.ok} of ${f.size}`)}</p><p class="mute">${_('known')}</p></div>
   ${f.miss.length?`<h2 class="big s3" style="margin-bottom:8px">${_('To repeat')}</h2>${f.miss.map(w=>`<div class="row"><span lang="de">${colorDe(w[0])}</span><span style="flex:0 1 auto;text-align:right">${esc(RU()?w[2]:w[3])}</span></div>`).join('')}`:''}`,
   f.miss.length?`<button class="main" id="rep">${_('Repeat these words')}</button><button class="sec" id="again">${_('Whole deck again')}</button>`:`<button class="main" id="again">${_('Whole deck again')}</button>`);
- on('#x',goUp);on('#rep',()=>openDeck(f.id,f.miss));on('#again',()=>openDeck(f.id));
+ if(f.id==='TODAY')$('#again').textContent=_('Done');
+ on('#x',goUp);on('#rep',()=>openDeck(f.id,f.miss));on('#again',()=>f.id==='TODAY'?goUp():openDeck(f.id));
 }
 
 /* ---------- клавиатура ---------- */
@@ -889,6 +1059,7 @@ if(window.visualViewport){
 }
 document.title=_('Deutsch A1 — textbook and trainer');
 try{if(history.state&&history.state.sub)history.replaceState(null,'')}catch(e){}
+PROG.init(fcStore.get(),()=>Object.fromEntries(LESSONS.map(t=>{const s=tryOf(t.id);try{return [t.id,s?s.order.filter(k=>(s.done||s.chk[k])&&t.items[k].t!=='essay').map(k=>Math.round(grade(t.items[k],s.ans[k])*100)/100):[]]}catch(e){return [t.id,[]]}})));
 home();
 }
 </script>
