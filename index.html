@@ -16,7 +16,7 @@ window.ZT_LANGUAGE=(()=>{
  }catch(e){return byBrowser}
 })();
 </script>
-<script src="palettes.js?v=7"></script>
+<script src="palettes.js?v=8"></script>
 <script>
 // Оформление применяется до первой отрисовки. Все цвета — переменные из palettes.js
 const LOOK={
@@ -70,6 +70,9 @@ svg{display:block;width:22px;height:22px}
 .two{display:flex;gap:10px}.two>button{flex:1}
 .row{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;padding:10px 0;border-radius:8px;line-height:1.4}
 .row>:last-child:not(:first-child){color:var(--mute);font-size:15px;flex:none}
+.go>:first-child{flex:1}
+.go::after{content:'';flex:none;width:8px;height:8px;margin:0 3px 0 -4px;border:solid var(--mute);border-width:2px 2px 0 0;transform:rotate(45deg)}
+.row.btn{background:var(--soft);border-radius:14px;padding:8px 18px;min-height:54px;margin-top:8px}
 @media(hover:hover){.row:hover>:first-child{text-decoration:underline;text-decoration-color:var(--mute);text-underline-offset:4px;text-decoration-thickness:1px}}
 
 /* вопрос */
@@ -176,21 +179,21 @@ dialog .top{position:sticky;top:-16px;background:var(--bg);z-index:1}
 <main id="app"></main>
 <dialog id="dlg"></dialog>
 <div class="toast" id="toast" role="status"></div>
-<script src="tests.js?v=7"></script>
-<script src="tests2.js?v=7"></script>
-<script src="lessons.js?v=7"></script>
-<script src="lessons2.js?v=7"></script>
-<script src="lessons3.js?v=7"></script>
-<script src="lessons4.js?v=7"></script>
-<script src="vocab.js?v=7"></script>
-<script src="lessons5.js?v=7"></script>
-<script src="lessons6.js?v=7"></script>
-<script src="en.js?v=7"></script>
-<script src="en_theory.js?v=7"></script>
-<script src="apply_lang.js?v=7"></script>
-<script src="i18n.js?v=7"></script>
-<script src="say.js?v=7"></script>
-<script src="progress.js?v=7"></script>
+<script src="tests.js?v=8"></script>
+<script src="tests2.js?v=8"></script>
+<script src="lessons.js?v=8"></script>
+<script src="lessons2.js?v=8"></script>
+<script src="lessons3.js?v=8"></script>
+<script src="lessons4.js?v=8"></script>
+<script src="vocab.js?v=8"></script>
+<script src="lessons5.js?v=8"></script>
+<script src="lessons6.js?v=8"></script>
+<script src="en.js?v=8"></script>
+<script src="en_theory.js?v=8"></script>
+<script src="apply_lang.js?v=8"></script>
+<script src="i18n.js?v=8"></script>
+<script src="say.js?v=8"></script>
+<script src="progress.js?v=8"></script>
 <script>
 {
 const _=window.ZT_TR,RU=()=>window.ZT_LANG()==='ru';
@@ -502,17 +505,17 @@ function home(){
  screen('home',`<span>${d>0?_(`${d} days to the exam`):d===0?_('The exam is today'):'Deutsch A1'}</span><span class="icons">${ic('look',I.look,'Appearance')}${ic('menu',I.menu,'Menu')}</span>`,
   `<div><h1 class="big">${_(done?'Done for today':'Plan for today')}</h1>${steps.length?`<p class="mute" style="margin-top:6px">${steps.map(stepName).join(' · ')}</p>`:''}</div>`,
   `<button class="${done?'sec':'main'}" id="go" style="margin-bottom:14px">${_(done&&!steps.length?'A little more':begun?'Continue':'Start')}</button>
-  ${ex?`<button class="row" id="exam"><span>${_('Exam')}: ${esc(_(ex.t.title))}</span><span>${progress(ex.s)}</span></button>`:''}
-  <button class="row" id="book"><span>${_('Textbook')}</span><span>${_(LESSONS.length+' chapters')}</span></button>
-  <button class="row" id="cards"><span>${_('Flashcards')}</span><span>${_(words+' words')}</span></button>
-  <button class="row" id="tests"><span>${_('Tests')}</span><span>${_(TESTS.length+' tests')}</span></button>`);
+  ${ex?`<button class="row go btn" id="exam"><span>${_('Exam')}: ${esc(_(ex.t.title))}</span><span>${progress(ex.s)}</span></button>`:''}
+  <button class="row go btn" id="book"><span>${_('Lessons')}</span><span>${_(LESSONS.length+' chapters')}</span></button>
+  <button class="row go btn" id="cards"><span>${_('Flashcards')}</span><span>${_(words+' words')}</span></button>
+  <button class="row go btn" id="tests"><span>${_('Tests')}</span><span>${_(TESTS.length+' tests')}</span></button>`);
  live=home;shownDay=PROG.today();
  on('#go',done?more:runPlan);on('#exam',()=>openTry(ex.t.id));on('#book',book);on('#cards',decks);on('#tests',tests);on('#look',look);
  on('#menu',()=>menu([[_('Language'),()=>{LOOK.set('zt-lang',RU()?'en':'ru');location.reload()},RU()?'English':'Русский'],soundItem(),[_('How to use'),howto]]));
 }
 function howto(){
  const p=['Plan for today: words to repeat, your mistakes, then one topic — about 15–20 minutes. You can stop at any point and go on later the same day.',
-  'Textbook: read the chapter theory, then do the exercises. While you practise, the theory is in the menu at the top right.',
+  'Lessons: read the chapter theory, then do the exercises. While you practise, the theory is in the menu at the top right.',
   'Practice: tap an answer and it is checked at once; the correct sentence is read aloud. Tap the text or the button to go on.',
   'Exam: 60 minutes, random order, no going back, audio at most twice. The clock stops when you leave.',
   'Flashcards: tap the card to see the translation. A word you know comes back after 1, 3, 7, 14 and 30 days, one you don’t know — tomorrow. The menu switches the direction and typing the answer.',
@@ -537,10 +540,10 @@ function look(){
 }
 const listScreen=(title,rows,note)=>{screen('list',`${ic('x',I.back,'Back')}<span></span>`,`<h1 class="big" style="margin-bottom:8px">${_(title)}</h1>${note?`<p class="mute small" style="margin-bottom:8px">${note}</p>`:''}${rows}`);on('#x',goUp)};
 const progress=s=>!s?'':s.done?s.pct+' %':_(`${s.i+1} of ${s.order.length}`);
-const itemRow=(attr,id,title,note)=>`<button class="row" ${attr}="${id}"><span>${esc(title)}</span><span>${note}</span></button>`;
+const itemRow=(attr,id,title,note)=>`<button class="row go" ${attr}="${id}"><span>${esc(title)}</span><span>${note}</span></button>`;
 function book(){
  goto(home);
- listScreen('Textbook',LESSONS.map(t=>itemRow('data-l',t.id,_(t.title),progress(tryOf(t.id)))).join(''));
+ listScreen('Lessons',LESSONS.map(t=>itemRow('data-l',t.id,_(t.title),progress(tryOf(t.id)))).join(''));
  on('[data-l]',e=>chapter(LESSONS.find(t=>t.id===e.dataset.l)));
 }
 function tests(){
@@ -576,7 +579,7 @@ function testPage(t){
  const rules=isMix?'':_('Exam: 60 minutes, no going back, audio at most twice. Practice: every answer is checked at once.');
  const list=[un&&['cont',_('Continue'),_(`question ${s.i+1} of ${s.order.length}`)],isMix?['mix',_('New mix')]:['exam',_('Exam')],!isMix&&['learn',_('Practice')],s&&s.done&&['last',_('Last result'),progress(s)]].filter(Boolean);
  screen('home',`${ic('x',I.back,'Back')}<span></span>`,`<div><h1 class="big">${esc(_(t.title))}</h1><p style="margin-top:8px">${esc(about)}</p><p class="mute" style="margin-top:8px">${rules}</p></div>`,
-  list.map(([id,label,note],i)=>i?`<button class="row" id="${id}"><span>${label}</span><span>${note||''}</span></button>`:`<button class="main" id="${id}" style="margin-bottom:14px">${label}${note?' · '+note:''}</button>`).join(''));
+  list.map(([id,label,note],i)=>i?`<button class="row go" id="${id}"><span>${label}</span><span>${note||''}</span></button>`:`<button class="main" id="${id}" style="margin-bottom:14px">${label}${note?' · '+note:''}</button>`).join(''));
  on('#x',goUp);on('#cont,#last',()=>openTry(t.id));on('#exam',()=>startFresh(t,'exam'));on('#learn,#mix',()=>startFresh(t,'learn'));
 }
 
