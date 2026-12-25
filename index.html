@@ -16,7 +16,7 @@ window.ZT_LANGUAGE=(()=>{
  }catch(e){return byBrowser}
 })();
 </script>
-<script src="palettes.js?v=8"></script>
+<script src="palettes.js?v=9"></script>
 <script>
 // Оформление применяется до первой отрисовки. Все цвета — переменные из palettes.js
 const LOOK={
@@ -39,6 +39,7 @@ LOOK.paint();LOOK.mq.addEventListener('change',LOOK.paint);
 html,body{height:100%}
 body{background:var(--page);color:var(--ink);font:400 17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%;overflow:hidden;display:flex;align-items:center;justify-content:center}
 #app{background:var(--bg);width:100%;height:100dvh;padding:20px 24px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+@media(max-width:600px){body{align-items:flex-start}}
 @media(min-width:601px){#app{width:600px}}
 @media(min-width:700px) and (min-height:620px){#app{height:min(calc(100dvh - 48px),860px);border-radius:32px;padding:20px 32px 28px}}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left;border-radius:14px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -130,7 +131,17 @@ svg{display:block;width:22px;height:22px}
 #pl:empty{display:none}
 .lnk{min-height:44px;color:var(--mute);text-decoration:underline;text-underline-offset:4px;cursor:pointer}summary.lnk{line-height:44px;list-style:none}
 @media(max-height:560px){.opts{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}#app{padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}}
-.tight .big{font-size:22px}.tight .in{gap:8px}
+.tight .big{font-size:22px}
+/* ввод с экранной клавиатурой: всё от верха, буквы и кнопка сразу под полем — клавиатура их не закрывает, даже если страница о ней не знает (iframe) */
+#app.type{padding-top:calc(8px + env(safe-area-inset-top))}
+.type .stage,.type .card{-webkit-mask-image:none;mask-image:none;justify-content:flex-start}
+.type .in,.type .card>div{padding-bottom:40vh}.framed .type .in,.framed .type .card>div{padding-bottom:70vh}.type .card>*{flex:none}
+.type .area.line{padding:8px 14px}.framed .type .dock{position:static}.type .stage,.type .card{scroll-padding-bottom:116px}.framed .type .stage,.framed .type .card{scroll-padding-bottom:0}
+@media(max-height:600px){.type .main,.type .sec{min-height:46px}.type .in{gap:4px}.type .word1{font-size:24px}.type .card{padding-top:0}.type .card>div{margin-top:4px!important}}
+.type .in{margin:0!important;gap:8px}.type .card{padding-top:8px}
+.type .big{font-size:24px}.type .big.s3{font-size:20px}
+.type .dock{position:sticky;bottom:0;z-index:1;width:100%;background:var(--bg);padding-bottom:4px}
+.type .dock>.main,.type .dock>.sec{margin-top:4px}.tight .in{gap:8px}
 
 /* карточки */
 .card{flex:1;min-height:0;overflow:auto;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow-wrap:anywhere}
@@ -179,21 +190,21 @@ dialog .top{position:sticky;top:-16px;background:var(--bg);z-index:1}
 <main id="app"></main>
 <dialog id="dlg"></dialog>
 <div class="toast" id="toast" role="status"></div>
-<script src="tests.js?v=8"></script>
-<script src="tests2.js?v=8"></script>
-<script src="lessons.js?v=8"></script>
-<script src="lessons2.js?v=8"></script>
-<script src="lessons3.js?v=8"></script>
-<script src="lessons4.js?v=8"></script>
-<script src="vocab.js?v=8"></script>
-<script src="lessons5.js?v=8"></script>
-<script src="lessons6.js?v=8"></script>
-<script src="en.js?v=8"></script>
-<script src="en_theory.js?v=8"></script>
-<script src="apply_lang.js?v=8"></script>
-<script src="i18n.js?v=8"></script>
-<script src="say.js?v=8"></script>
-<script src="progress.js?v=8"></script>
+<script src="tests.js?v=9"></script>
+<script src="tests2.js?v=9"></script>
+<script src="lessons.js?v=9"></script>
+<script src="lessons2.js?v=9"></script>
+<script src="lessons3.js?v=9"></script>
+<script src="lessons4.js?v=9"></script>
+<script src="vocab.js?v=9"></script>
+<script src="lessons5.js?v=9"></script>
+<script src="lessons6.js?v=9"></script>
+<script src="en.js?v=9"></script>
+<script src="en_theory.js?v=9"></script>
+<script src="apply_lang.js?v=9"></script>
+<script src="i18n.js?v=9"></script>
+<script src="say.js?v=9"></script>
+<script src="progress.js?v=9"></script>
 <script>
 {
 const _=window.ZT_TR,RU=()=>window.ZT_LANG()==='ru';
@@ -731,7 +742,7 @@ function statements(q,qi,p,a){
 }
 function essay(q,qi,p,a){
  return {
-  mid:heading(p.text)+taskHTML(p.task)+`<textarea id="in" class="area" rows="${innerHeight<700?5:7}" placeholder="Ich …" aria-label="${esc(_('Answer'))}" autocomplete="off" spellcheck="false" lang="de"></textarea><p class="mute small" id="wc"></p>`,dock:KEYS,
+  mid:heading(p.text)+taskHTML(p.task)+`<textarea id="in" class="area" rows="${TOUCH&&innerHeight<600?(FRAMED?2:3):TOUCH&&FRAMED?4:innerHeight<700?5:7}" placeholder="Ich …" aria-label="${esc(_('Answer'))}" autocomplete="off" spellcheck="false" lang="de"></textarea><p class="mute small" id="wc"></p>`,dock:KEYS,
   bind(){const f=$('#in'),wc=()=>$('#wc').textContent=_(`Sentences: ${(f.value.match(/[.!?](\s|$)/g)||[]).length} of 6`);f.value=a||'';f.oninput=()=>{setA(qi,f.value);wc()};wc()},
   settle(){$('#in').readOnly=true}};
 }
@@ -754,6 +765,22 @@ function bindPlayer(q,qi){
 }
 
 /* ---------- экран вопроса ---------- */
+const TOUCH=matchMedia('(pointer:coarse)').matches,FRAMED=window.self!==window.top;
+document.documentElement.classList.toggle('framed',FRAMED);
+// Внутри чужой страницы высота клавиатуры неизвестна: считаем, что видна верхняя половина, и подтягиваем кнопку туда, не пряча само поле
+function liftDock(f){
+ const box=f.closest('.stage,.card'),d=$('.dock');if(!box||!d||!app.classList.contains('type'))return;
+ const need=d.getBoundingClientRect().bottom-innerHeight*.5,room=f.getBoundingClientRect().top-box.getBoundingClientRect().top-(f.closest('.lines')?36:4);
+ if(need>0&&room>0)box.scrollTop+=Math.min(need,room);
+}
+const reveal=FRAMED?liftDock:f=>f.scrollIntoView({block:'nearest'}); // липкая панель кнопок не должна закрывать поле
+if(TOUCH)app.addEventListener('focusin',e=>{const f=e.target;if(!f.matches('.inl,#in')||f.readOnly)return;reveal(f);setTimeout(()=>{if(document.activeElement===f)reveal(f)},350)});
+// На телефоне у заданий с вводом кнопки переезжают под поле, а разбор — под кнопки
+function typeLayout(box,hint){
+ const f=TOUCH&&box&&box.querySelector('.inl,#in');app.classList.toggle('type',!!f);if(!f)return;
+ const fb=box.querySelector('.fb');fb.before($('.dock'));
+ if(hint)$('.dock').insertAdjacentHTML('beforebegin',`<p class="mute">${esc(hint)}</p>`);
+}
 let Q=null,since=0; // Q — текущий вопрос: {q,qi,v}
 const tooSoon=()=>Date.now()-since<350; // второе касание двойного нажатия
 const TAP_ON=['mc','tf','fill','short','order']; // длинные задания дальше — только кнопкой
@@ -779,12 +806,13 @@ function render(){
   `${v.mid}<div class="fb" aria-live="polite"></div><div id="script"></div>`,
   `${v.dock}<button class="main" id="next"></button>`);
  Q={q,qi,v};since=Date.now();
+ typeLayout($('.in'),hint);
  bar(done);
  v.bind();
  // место под разбор занято заранее, чтобы при проверке ничего не сдвинулось
  const fb=$('.fb');
  if(!exam&&q.t!=='essay'){fb.innerHTML=feedback(q,q.t==='order'?q.w.map((_,i)=>i).reverse():q.t==='short'||q.t==='fill'?(q.show||q.a[0])+' xx':null);fb.style.minHeight=fb.offsetHeight+'px'}
- fb.innerHTML=hint?`<p class="mute">${esc(hint)}</p>`:'';
+ fb.innerHTML=hint&&!app.classList.contains('type')?`<p class="mute">${esc(hint)}</p>`:'';
  on('#x',goUp);on('#say',()=>say(ZT_SAY.lines(q)));on('#menu',exam?examMenu:quizMenu);
  $('#next').onclick=()=>{if(!tooSoon())act()};
  $('.stage').onclick=e=>{
@@ -843,6 +871,7 @@ function settle(){
  $('.fb').innerHTML=feedback(q,S.ans[qi]);
  if(q.t==='listen'){$('#script').innerHTML=scriptHTML(q);$('#scr').classList.add('hide')}
  $$('.keys').forEach(k=>k.classList.add('hide'));
+ if(app.classList.contains('type')){document.activeElement.blur()} // клавиатура закрывается, виден разбор
  bar(true);
  $('#say').classList.toggle('hide',!ZT_SAY.lines(q).length);
  updateMain();fade();
@@ -986,9 +1015,10 @@ function drawCard(f){
  screen('cards',`${ic('x',I.x,'Close')}<span>${f.again.has(f.i)?_('Once more'):_(`${f.size-f.list.slice(f.i).filter((x,j)=>!f.again.has(f.i+j)).length+1} of ${f.size}`)}</span><span class="icons">${ic('say',I.say,'Pronounce',de?'':'hide')}${ic('menu',I.menu,'Menu')}</span>`,'',
   typing?KEYS+`<button class="main" id="chk" disabled>${_('Check')}</button>`:`<div class="two hide"><button class="sec" id="no">${_('Don’t know')}</button><button class="main" id="know">${_('Know')}</button></div>`);
  $('.stage').outerHTML=typing
-  ?`<div class="card"><p class="word1">${mean}</p><div style="width:100%;margin-top:28px"><div class="typedbox"><textarea id="in" class="area line typed" rows="2" lang="de" aria-label="${_('German, with the article')}" placeholder="der / die / das …" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></textarea></div><div class="fb" aria-live="polite" style="min-height:84px;padding-top:12px"></div></div></div>`
+  ?`<div class="card"><p class="word1">${mean}</p><div style="width:100%;margin-top:${TOUCH?12:28}px"><div class="typedbox"><textarea id="in" class="area line typed" rows="2" lang="de" aria-label="${_('German, with the article')}" placeholder="der / die / das …" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></textarea></div><div class="fb" aria-live="polite" style="min-height:84px;padding-top:12px"></div></div></div>`
   :`<button class="card" id="card"><span style="display:block;width:100%">${(de?german:`<p class="word1">${mean}</p>`)}<span class="back" style="display:block"><span class="tip1">${_('Tap to see the answer')}</span><span class="hide" id="back" style="display:block">${de?mean:german}</span></span></span></button>`;
  F=f;since=Date.now();
+ if(typing)typeLayout($('.card'));
  const mark=k=>{const st=fcStore.get();st[vk(w)]=k?Math.max(1,fcOf(st,w)+1):-1;fcStore.set(st);PROG.mark(vk(w),k);
   if(!f.again.has(f.i)){
    if(k)f.ok++;else f.miss.push(w);
@@ -1017,7 +1047,8 @@ function drawCard(f){
    const own=inp.value;res=accept.includes(norm(own));since=Date.now();
    inp.value=w[0];inp.readOnly=true;inp.parentElement.insertAdjacentHTML('beforeend',`<p class="area line typed" lang="de">${colorDe(w[0])}</p>`);$('.keys').classList.add('hide');$('#say').classList.remove('hide');btn.textContent=_('Next');
    $('.fb').innerHTML=`<p><b>${_(res?'Correct':'Wrong')}</b>${res?'':` · <s class="gone">${esc(own)}</s>`}</p>${note}`;
-   if(soundOn())sayWord(w)};
+   if(soundOn())sayWord(w);
+   if(TOUCH){inp.blur();f.keys={Enter:go}}};
   inp.oninput=()=>{if(/\n/.test(inp.value))inp.value=inp.value.replace(/\n/g,'');btn.disabled=!inp.value.trim()};
   inp.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();if(!e.repeat)go()}};
   inp.onbeforeinput=e=>{if(e.inputType==='insertLineBreak'){e.preventDefault();go()}};
@@ -1057,8 +1088,13 @@ document.addEventListener('keydown',e=>{
 
 /* ---------- экранная клавиатура телефона: кнопки остаются над ней ---------- */
 if(window.visualViewport){
- const vv=visualViewport,fit=()=>{const small=innerWidth<=600;app.style.height=small?vv.height+'px':'';app.classList.toggle('tight',vv.height<520);if(small)scrollTo(0,0);const f=document.activeElement;if(small&&f&&f.matches('.inl,#in')&&!f.readOnly)f.scrollIntoView({block:'nearest'});fade()};
- vv.addEventListener('resize',fit);fit();
+ const vv=visualViewport,fit=()=>{
+  const small=innerWidth<=600;
+  app.style.height=small?vv.height+'px':'';app.classList.toggle('tight',vv.height<520);
+  if(small)scrollTo(0,0);
+  app.style.transform=small&&vv.offsetTop>1?`translateY(${vv.offsetTop}px)`:''; // iPhone сдвигает видимую область
+  const f=document.activeElement;if(small&&f&&f.matches('.inl,#in')&&!f.readOnly)f.scrollIntoView({block:'nearest'});fade()};
+ vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit);fit();
 }
 document.title=_('Deutsch A1 — textbook and trainer');
 try{if(history.state&&history.state.sub)history.replaceState(null,'')}catch(e){}
